@@ -146,8 +146,19 @@
             },
             buttonsStyling: false
           }).then(() => {
-            // Redirect ke halaman login atau halaman utama
-            window.location.href = 'index.html';
+            // Logout dari server dan redirect ke home page
+            fetch('api/auth.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                action: 'logout'
+              })
+            }).then(() => {
+              localStorage.removeItem('bloomifyCurrentUser');
+              window.location.href = 'home_page.html';
+            });
           });
         }
       });
@@ -253,42 +264,6 @@
     });
   }
 
-  // Helper functions untuk kategori
-  function getCategoryName(code) {
-    const categories = {
-      'buket': 'Buket Bunga',
-      'potong': 'Bunga Potong',
-      'rangkaian': 'Rangkaian Bunga',
-      'hias': 'Tanaman Hias'
-    };
-    return categories[code] || code;
-  }
-
-  function getRekomendasiName(code) {
-    const rekomendasi = {
-      'pernikahan': 'Pernikahan',
-      'ulangtahun': 'Ulang Tahun',
-      'wisuda': 'Wisuda',
-      'hariibu': 'Hari Ibu',
-      'hariguru': 'Hari Guru',
-      'valentine': 'Valentine',
-      'pemakaman': 'Pemakaman',
-      'keagamaan': 'Keagamaan',
-      'harinasional': 'Hari Nasional'
-    };
-    return rekomendasi[code] || code;
-  }
-
-  function getEdukasiName(code) {
-    const edukasi = {
-      'kesehatanmental': 'Kesehatan Mental',
-      'aromatherapy': 'Aromaterapi',
-      'kesehatanfisik': 'Kesehatan Fisik',
-      'tradisional': 'Pengobatan Tradisional'
-    };
-    return edukasi[code] || code;
-  }
-
   // Product Management dengan Kategori Baru
   function setupProductManagement() {
     const addProductBtn = document.getElementById('addProductBtn');
@@ -316,6 +291,7 @@
     const productEdukasiInput = document.getElementById('productEdukasi');
 
     let uploadedImage = null;
+    let uploadedFile = null; // Store the actual file object
     let selectedCategory = null;
     let selectedRekomendasi = null;
     let selectedEdukasi = null;
@@ -449,6 +425,7 @@
           previewImage.src = e.target.result;
           imagePreview.style.display = 'block';
           uploadedImage = e.target.result;
+          uploadedFile = file; // Store the file object for upload
         };
         
         reader.readAsDataURL(file);
@@ -460,6 +437,7 @@
       imagePreview.style.display = 'none';
       previewImage.src = '';
       uploadedImage = null;
+      uploadedFile = null;
     }
 
     // Generate product ID
@@ -468,24 +446,26 @@
     }
 
     // Add new product
-    productForm.addEventListener('submit', (e) => {
+    productForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       
       const productName = document.getElementById('productName').value;
+      const productCategory = document.getElementById('productCategory').value;
       const productPrice = document.getElementById('productPrice').value;
       const productStock = document.getElementById('productStock').value;
       
-      if (!selectedCategory) {
+      // Validate inputs
+      if (!productName || !productCategory || !productPrice) {
         Swal.fire({
-          title: 'Kategori Required',
-          text: 'Please select a kategori for the product.',
+          title: 'Fields Required',
+          text: 'Please fill in all required fields.',
           icon: 'warning',
           confirmButtonText: 'OK'
         });
         return;
       }
       
-      if (!uploadedImage) {
+      if (!uploadedFile) {
         Swal.fire({
           title: 'Image Required',
           text: 'Please upload an image for the product.',
@@ -495,263 +475,129 @@
         return;
       }
       
-      // Generate product ID
-      const productId = generateProductId();
-      
-      // Format harga untuk tampilan
-      const formattedPrice = new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0
-      }).format(productPrice);
-      
-      // Create new product card
-      const newProductCard = document.createElement('div');
-      newProductCard.className = 'product-card';
-      newProductCard.setAttribute('data-category', selectedCategory);
-      newProductCard.setAttribute('data-rekomendasi', selectedRekomendasi || '');
-      newProductCard.setAttribute('data-edukasi', selectedEdukasi || '');
-      
-      // Prepare category tags HTML
-      let categoryTagsHTML = '';
-      if (selectedCategory) {
-        categoryTagsHTML += `<span class="product-category-tag">${getCategoryName(selectedCategory)}</span>`;
+      try {
+        // First upload image to server
+        const imageFormData = new FormData();
+        imageFormData.append('image', uploadedFile);
+        
+        const imageResponse = await fetch('api/upload_image.php', {
+          method: 'POST',
+          credentials: 'same-origin',
+          body: imageFormData
+        });
+        
+        const imageResult = await imageResponse.json();
+        
+        if (!imageResult.success) {
+          throw new Error(imageResult.message || 'Failed to upload image');
+        }
+        
+        // Then create product with image URL
+        const productData = {
+          name: productName,
+          category: productCategory,
+          rekomendasi: selectedRekomendasi ? 1 : 0,
+          edukasi: selectedEdukasi ? 1 : 0,
+          price: parseFloat(productPrice),
+          stock_status: productStock,
+          image_url: imageResult.image_url
+        };
+        
+        const productResponse = await fetch('api/products.php', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(productData)
+        });
+        
+        const productResult = await productResponse.json();
+        
+        if (!productResult.success) {
+          throw new Error(productResult.message || 'Failed to add product');
+        }
+        
+        // Add product to grid dynamically
+        addProductToGrid(productResult.product);
+        
+        // Show success message
+        Swal.fire({
+          title: 'Success!',
+          text: 'Product has been added to database successfully',
+          icon: 'success',
+          confirmButtonText: 'OK'
+        });
+        
+        // Close modal and reset form
+        addProductModal.style.display = 'none';
+        productForm.reset();
+        uploadedImage = null;
+        uploadedFile = null;
+        selectedCategory = null;
+        selectedRekomendasi = null;
+        selectedEdukasi = null;
+        
+      } catch (error) {
+        console.error('Error:', error);
+        Swal.fire({
+          title: 'Error!',
+          text: 'Failed to add product: ' + error.message,
+          icon: 'error',
+          confirmButtonText: 'OK'
+        });
       }
-      if (selectedRekomendasi) {
-        categoryTagsHTML += `<span class="product-category-tag">${getRekomendasiName(selectedRekomendasi)}</span>`;
-      }
-      if (selectedEdukasi) {
-        categoryTagsHTML += `<span class="product-category-tag">${getEdukasiName(selectedEdukasi)}</span>`;
-      }
       
-      // Determine stock class
-      let stockClass = '';
-      if (productStock === 'In Stock') stockClass = 'in-stock';
-      if (productStock === 'Low Stock') stockClass = 'low-stock';
-      if (productStock === 'Out of Stock') stockClass = 'out-of-stock';
-      
-      newProductCard.innerHTML = `
-        <div class="product-image">
-          <img src="${uploadedImage}" alt="${productName}">
-        </div>
-        <div class="product-info">
-          <div class="product-name">${productName}</div>
-          <div class="product-categories">
-            ${categoryTagsHTML}
-          </div>
-          <div class="product-footer">
-            <div class="product-price">${formattedPrice}</div>
-            <div class="product-stock ${stockClass}">${productStock}</div>
-          </div>
-        </div>
-      `;
-      
-      // Add to products grid
-      productsGrid.prepend(newProductCard);
-      
-      // Show success message
-      Swal.fire({
-        title: 'Success!',
-        text: 'Product has been added successfully.',
-        icon: 'success',
-        confirmButtonText: 'OK'
-      });
-      
-      // Close modal and reset form
-      closeModal();
-      
-      // Setup filter functionality for new product
-      setupProductFilters();
+      // Reset image preview
+      document.getElementById('imagePreview').style.display = 'none';
+      document.getElementById('fileUploadContainer').style.display = 'block';
     });
 
-    // Setup filter buttons
-    function setupProductFilters() {
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const productCards = document.querySelectorAll('.product-card');
-      
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          // Toggle active class
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+
+    // Initialize filter functionality will be called after products load
+  }
+
+  // Setup filter buttons (GLOBAL SCOPE)
+  function setupProductFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Toggle active class
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filterValue = btn.getAttribute('data-filter');
+        
+        // Filter products
+        productCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          const rekomendasi = card.getAttribute('data-rekomendasi');
+          const edukasi = card.getAttribute('data-edukasi');
           
-          const filterValue = btn.getAttribute('data-filter');
+          // Show all products
+          if (filterValue === 'all') {
+            card.style.display = 'block';
+            return;
+          }
           
-          // Filter products
-          productCards.forEach(card => {
-            const category = card.getAttribute('data-category');
-            const rekomendasi = card.getAttribute('data-rekomendasi');
-            const edukasi = card.getAttribute('data-edukasi');
-            
-            // Show all products
-            if (filterValue === 'all') {
-              card.style.display = 'block';
-              return;
-            }
-            
-            // Check if product matches filter
-            const matches = category === filterValue || 
-                          rekomendasi === filterValue || 
-                          edukasi === filterValue;
-            
-            if (matches) {
-              card.style.display = 'block';
-            } else {
-              card.style.display = 'none';
-            }
-          });
+          // Check if product matches filter
+          const matches = category === filterValue || 
+                        rekomendasi === filterValue || 
+                        edukasi === filterValue;
+          
+          if (matches) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
         });
       });
-    }
-
-    // Initialize filter functionality
-    setupProductFilters();
+    });
   }
 
   // Initialize product data on page load
-  function initializeProductData() {
-    const productsGrid = document.getElementById('productsGrid');
-    
-    // Sample initial products dengan harga dalam Rupiah
-    const initialProducts = [
-      {
-        id: 'prod_1',
-        name: 'Buket Mawar Romantis',
-        price: '250000',
-        stock: 'In Stock',
-        category: 'buket',
-        rekomendasi: 'valentine',
-        edukasi: 'kesehatanmental',
-        image: 'image/buket-mawar-romantis (bloomify).jpg'
-      },
-      {
-        id: 'prod_2',
-        name: 'Bunga Lili Elegan',
-        price: '180000',
-        stock: 'In Stock',
-        category: 'potong',
-        rekomendasi: 'hariibu',
-        edukasi: 'kesehatanmental',
-        image: 'image/bunga-lili-elegan (bloomify).jpg'
-      },
-      {
-        id: 'prod_3',
-        name: 'Buket Anggrek Bulan Pink',
-        price: '320000',
-        stock: 'In Stock',
-        category: 'hias',
-        rekomendasi: 'wisuda',
-        edukasi: 'aromatherapy',
-        image: 'image/buket-anggrek-bulan-pink (bloomify).jpg'
-      },
-      {
-        id: 'prod_4',
-        name: 'Rangkaian Bunga Segar',
-        price: '420000',
-        stock: 'In Stock',
-        category: 'rangkaian',
-        rekomendasi: 'pernikahan',
-        edukasi: 'kesehatanfisik',
-        image: 'image/rangkaian-bunga-segar (bloomify).jpg'
-      },
-      {
-        id: 'prod_5',
-        name: 'Buket Bunga Cute Pink',
-        price: '280000',
-        stock: 'In Stock',
-        category: 'buket',
-        rekomendasi: 'ulangtahun',
-        edukasi: 'tradisional',
-        image: 'image/buket-bunga-cute-pink (bloomify).jpg'
-      },
-      {
-        id: 'prod_6',
-        name: 'Bunga Matahari',
-        price: '150000',
-        stock: 'In Stock',
-        category: 'potong',
-        rekomendasi: 'valentine',
-        edukasi: 'kesehatanmental',
-        image: 'image/bunga-matahari (bloomify).jpg'
-      },
-      {
-        id: 'prod_7',
-        name: 'Buket Mawar Pink Romantis',
-        price: '250000',
-        stock: 'In Stock',
-        category: 'buket',
-        rekomendasi: 'pernikahan',
-        edukasi: 'kesehatanmental',
-        image: 'image/buket-mawar-merah-romantis (bloomify).jpg'
-      },
-      {
-        id: 'prod_8',
-        name: 'Buket Bunga Cutie Pink',
-        price: '150000',
-        stock: 'In Stock',
-        category: 'buket',
-        rekomendasi: 'ulangtahun',
-        edukasi: 'kesehatanmental',
-        image: 'image/buket-bunga-mix-fresh.jpg'
-      }
-    ];
-
-    // Clear existing products
-    productsGrid.innerHTML = '';
-
-    // Add initial products
-    initialProducts.forEach(product => {
-      const productCard = document.createElement('div');
-      productCard.className = 'product-card';
-      productCard.setAttribute('data-category', product.category);
-      productCard.setAttribute('data-rekomendasi', product.rekomendasi || '');
-      productCard.setAttribute('data-edukasi', product.edukasi || '');
-      
-      // Prepare category tags HTML
-      let categoryTagsHTML = '';
-      if (product.category) {
-        categoryTagsHTML += `<span class="product-category-tag">${getCategoryName(product.category)}</span>`;
-      }
-      if (product.rekomendasi) {
-        categoryTagsHTML += `<span class="product-category-tag">${getRekomendasiName(product.rekomendasi)}</span>`;
-      }
-      if (product.edukasi) {
-        categoryTagsHTML += `<span class="product-category-tag">${getEdukasiName(product.edukasi)}</span>`;
-      }
-      
-      // Determine stock class
-      let stockClass = '';
-      if (product.stock === 'In Stock') stockClass = 'in-stock';
-      if (product.stock === 'Low Stock') stockClass = 'low-stock';
-      if (product.stock === 'Out of Stock') stockClass = 'out-of-stock';
-      
-      // Format harga
-      const formattedPrice = new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0
-      }).format(product.price);
-      
-      productCard.innerHTML = `
-        <div class="product-image">
-          <img src="${product.image}" alt="${product.name}">
-        </div>
-        <div class="product-info">
-          <div class="product-name">${product.name}</div>
-          <div class="product-categories">
-            ${categoryTagsHTML}
-          </div>
-          <div class="product-footer">
-            <div class="product-price">${formattedPrice}</div>
-            <div class="product-stock ${stockClass}">${product.stock}</div>
-          </div>
-        </div>
-      `;
-      
-      productsGrid.appendChild(productCard);
-    });
-  }
-
   // Initialize everything when DOM is loaded
   document.addEventListener('DOMContentLoaded', () => {
     createProgressCircles();
@@ -760,8 +606,144 @@
     loadReviewChart();
     loadAnalyticsCharts();
     setupProductManagement();
-    initializeProductData();
+    loadProducts(); // Load products from database
   });
+  
+  // Helper functions for product display (GLOBAL SCOPE)
+  function getCategoryName(category) {
+    const categories = {
+      'buket': 'Buket Bunga',
+      'potong': 'Bunga Potong',
+      'rangkaian': 'Rangkaian Bunga',
+      'hias': 'Tanaman Hias'
+    };
+    return categories[category] || category;
+  }
+
+  function getRekomendasiName(rekomendasi) {
+    const rekomendasiMap = {
+      'pernikahan': 'Pernikahan',
+      'ulangtahun': 'Ulang Tahun',
+      'wisuda': 'Wisuda',
+      'hariguru': 'Hari Guru',
+      'hariibu': 'Hari Ibu',
+      'valentine': 'Valentine',
+      'pemakaman': 'Pemakaman',
+      'keagamaan': 'Keagamaan',
+      'harinasional': 'Hari Nasional'
+    };
+    return rekomendasiMap[rekomendasi] || rekomendasi;
+  }
+
+  function getEdukasiName(edukasi) {
+    const edukasiMap = {
+      'kesehatanmental': 'Kesehatan Mental',
+      'aromaterapi': 'Aromaterapi',
+      'kesehatanfisik': 'Kesehatan Fisik',
+      'pengobatantradisional': 'Pengobatan Tradisional'
+    };
+    return edukasiMap[edukasi] || edukasi;
+  }
+
+  // Function to add product to grid (GLOBAL SCOPE)
+  function addProductToGrid(product) {
+    const formattedPrice = new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      minimumFractionDigits: 0
+    }).format(product.price);
+    
+    const newProductCard = document.createElement('div');
+    newProductCard.className = 'product-card';
+    newProductCard.setAttribute('data-category', product.category);
+    newProductCard.setAttribute('data-rekomendasi', product.rekomendasi || '');
+    newProductCard.setAttribute('data-edukasi', product.edukasi || '');
+    newProductCard.setAttribute('data-product-id', product.id);
+    
+    // Prepare category tags HTML
+    let categoryTagsHTML = '';
+    if (product.category) {
+      categoryTagsHTML += `<span class="product-category-tag">${getCategoryName(product.category)}</span>`;
+    }
+    if (product.rekomendasi) {
+      categoryTagsHTML += `<span class="product-category-tag">${getRekomendasiName(product.rekomendasi)}</span>`;
+    }
+    if (product.edukasi) {
+      categoryTagsHTML += `<span class="product-category-tag">${getEdukasiName(product.edukasi)}</span>`;
+    }
+    
+    // Determine stock class
+    let stockClass = '';
+    if (product.stock_status === 'In Stock') stockClass = 'in-stock';
+    if (product.stock_status === 'Low Stock') stockClass = 'low-stock';
+    if (product.stock_status === 'Out of Stock') stockClass = 'out-of-stock';
+    
+    newProductCard.innerHTML = `
+      <div class="product-image">
+        <img src="${product.image_url}" alt="${product.name}">
+      </div>
+      <div class="product-info">
+        <div class="product-name">${product.name}</div>
+        <div class="product-categories">
+          ${categoryTagsHTML}
+        </div>
+        <div class="product-footer">
+          <div class="product-price">${formattedPrice}</div>
+          <div class="product-stock ${stockClass}">${product.stock_status}</div>
+        </div>
+      </div>
+    `;
+    
+    // Add to products grid
+    const productsGrid = document.getElementById('productsGrid');
+    if (productsGrid) {
+      productsGrid.prepend(newProductCard);
+    } else {
+      console.error('productsGrid not found when adding product');
+    }
+  }
+  
+  // Load products from API
+  async function loadProducts() {
+    const productsGrid = document.getElementById('productsGrid');
+    if (!productsGrid) {
+      console.error('productsGrid element not found');
+      return;
+    }
+    
+    console.log('Loading products from API...');
+    
+    try {
+      // Load from database only
+      const response = await fetch('api/products.php', {
+        credentials: 'same-origin'
+      });
+      const data = await response.json();
+      
+      console.log('API Response:', data);
+      
+      // Clear existing products
+      productsGrid.innerHTML = '';
+      
+      if (data.success && data.products) {
+        console.log('Loading', data.products.length, 'products');
+        // Add each product to grid
+        data.products.forEach(product => {
+          addProductToGrid(product);
+        });
+      } else {
+        console.warn('No products found or API error');
+      }
+      
+      // Setup filters after loading products
+      setupProductFilters();
+      
+    } catch (error) {
+      console.error('Error loading products:', error);
+      // Show error message
+      productsGrid.innerHTML = '<p style="text-align: center; color: #999;">Gagal memuat produk dari database.</p>';
+    }
+  }
 
 
 // ====== DELETE PRODUCTS FUNCTIONALITY ======
@@ -820,27 +802,48 @@ function setupDeleteProducts() {
         cancelButtonText: 'Cancel'
       }).then((result) => {
         if (result.isConfirmed) {
-          // Hapus produk yang dipilih
-          selectedProducts.forEach(productId => {
-            const product = document.querySelector(`[data-product-id="${productId}"]`);
-            if (product) product.remove();
+          // Delete products from database via API
+          const deletePromises = Array.from(selectedProducts).map(productId => {
+            return fetch(`api/products.php?id=${productId}`, {
+              method: 'DELETE',
+              credentials: 'same-origin'
+            });
           });
           
-          // Reset mode
-          resetDeleteMode();
-          
-          Swal.fire({
-            title: 'Deleted!',
-            text: `${selectedProducts.size} product(s) have been deleted.`,
-            icon: 'success',
-            confirmButtonColor: 'var(--color-4)'
-          });
-          
-          // Reset
-          selectedProducts.clear();
-          deleteMode = false;
-          deleteBtn.innerHTML = '<i class="fas fa-trash"></i> Delete Products';
-          deleteBtn.style.backgroundColor = '';
+          Promise.all(deletePromises)
+            .then(responses => Promise.all(responses.map(r => r.json())))
+            .then(results => {
+              // Remove deleted products from DOM
+              selectedProducts.forEach(productId => {
+                const product = document.querySelector(`[data-product-id="${productId}"]`);
+                if (product) product.remove();
+              });
+              
+              // Reset mode
+              resetDeleteMode();
+              
+              Swal.fire({
+                title: 'Deleted!',
+                text: `${selectedProducts.size} product(s) have been deleted from database.`,
+                icon: 'success',
+                confirmButtonColor: 'var(--color-4)'
+              });
+              
+              // Reset
+              selectedProducts.clear();
+              deleteMode = false;
+              deleteBtn.innerHTML = '<i class="fas fa-trash"></i> Delete Products';
+              deleteBtn.style.backgroundColor = '';
+            })
+            .catch(error => {
+              console.error('Error deleting products:', error);
+              Swal.fire({
+                title: 'Error!',
+                text: 'Failed to delete products from database.',
+                icon: 'error',
+                confirmButtonColor: 'var(--color-4)'
+              });
+            });
         }
       });
     }

@@ -6,6 +6,7 @@
   <title>Admin Dashboard</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -454,199 +455,19 @@
     </main>
   </div>
 
-        <!-- Filter produk tetap di sini -->
-        <div class="product-filters">
-          <!-- ... filter options ... -->
-        </div>
-        
-        <section class="products-grid" id="productsGrid">
-          <!-- ... product cards ... -->
-        </section>
-      </div>
-        
-        <div class="form-group">
-          <label class="form-label">Kategori</label>
-          <div class="category-grid">
-            <div class="category-option" data-category="buket">
-              <i class="fas fa-spa"></i>
-              <span>Buket Bunga</span>
-            </div>
-            <div class="category-option" data-category="potong">
-              <i class="fas fa-leaf"></i>
-              <span>Bunga Potong</span>
-            </div>
-            <div class="category-option" data-category="rangkaian">
-              <i class="fas fa-seedling"></i>
-              <span>Rangkaian Bunga</span>
-            </div>
-            <div class="category-option" data-category="hias">
-              <i class="fab fa-pagelines"></i>
-              <span>Tanaman Hias</span>
-            </div>
-          </div>
-          <input type="hidden" id="productCategory" required>
-        </div>
-        
-        <div class="form-group">
-          <label class="form-label">Rekomendasi</label>
-          <div class="category-grid">
-            <div class="category-option" data-rekomendasi="pernikahan">
-              <i class="fas fa-ring"></i>
-              <span>Pernikahan</span>
-            </div>
-            <div class="category-option" data-rekomendasi="ulangtahun">
-              <i class="fas fa-birthday-cake"></i>
-              <span>Ulang Tahun</span>
-            </div>
-            <div class="category-option" data-rekomendasi="wisuda">
-              <i class="fas fa-graduation-cap"></i>
-              <span>Wisuda</span>
-            </div>
-            <div class="category-option" data-rekomendasi="hariibu">
-              <i class="fas fa-female"></i>
-              <span>Hari Ibu</span>
-            </div>
-            <div class="category-option" data-rekomendasi="hariguru">
-              <i class="fas fa-chalkboard-teacher"></i>
-              <span>Hari Guru</span>
-            </div>
-            <div class="category-option" data-rekomendasi="valentine">
-              <i class="fas fa-heart"></i>
-              <span>Valentine</span>
-            </div>
-            <div class="category-option" data-rekomendasi="pemakaman">
-              <i class="fas fa-cross"></i>
-              <span>Pemakaman</span>
-            </div>
-            <div class="category-option" data-rekomendasi="keagamaan">
-              <i class="fas fa-pray"></i>
-              <span>Keagamaan</span>
-            </div>
-            <div class="category-option" data-rekomendasi="harinasional">
-              <i class="fas fa-flag"></i>
-              <span>Hari Nasional</span>
-            </div>
-          </div>
-          <input type="hidden" id="productRekomendasi">
-        </div>
-        
-        <div class="form-group">
-          <label class="form-label">Edukasi</label>
-          <div class="category-grid">
-            <div class="category-option" data-edukasi="kesehatanmental">
-              <i class="fas fa-brain"></i>
-              <span>Kesehatan Mental</span>
-            </div>
-            <div class="category-option" data-edukasi="aromatherapy">
-              <i class="fas fa-spa"></i>
-              <span>Aromaterapi</span>
-            </div>
-            <div class="category-option" data-edukasi="kesehatanfisik">
-              <i class="fas fa-heartbeat"></i>
-              <span>Kesehatan Fisik</span>
-            </div>
-            <div class="category-option" data-edukasi="tradisional">
-              <i class="fas fa-book-medical"></i>
-              <span>Pengobatan Tradisional</span>
-            </div>
-          </div>
-          <input type="hidden" id="productEdukasi">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="productPrice">Price (Rp)</label>
-          <input type="number" id="productPrice" class="form-input" placeholder="Enter price" min="0" step="1000" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="productStock">Stock Status</label>
-          <select id="productStock" class="form-select" required>
-            <option value="">Select stock status</option>
-            <option value="In Stock">In Stock</option>
-            <option value="Low Stock">Low Stock</option>
-            <option value="Out of Stock">Out of Stock</option>
-          </select>
-        </div>
-        
-        <!-- Bagian Upload Foto -->
-        <div class="form-group">
-          <label class="form-label">Product Image</label>
-          <div class="file-upload-container" id="fileUploadContainer">
-            <div class="file-upload-icon">
-              <i class="fas fa-cloud-upload-alt"></i>
-            </div>
-            <div class="file-upload-text">
-              <p>Drag & drop your image here or click to browse</p>
-              <small>Supported formats: JPG, PNG, GIF (Max 5MB)</small>
-            </div>
-            <button type="button" class="file-upload-btn" id="browseBtn">Browse Files</button>
-            <input type="file" id="productImage" class="file-input" accept="image/*">
-          </div>
-          <div class="image-preview" id="imagePreview">
-            <img id="previewImage" src="" alt="Preview">
-            <button type="button" class="remove-image-btn" id="removeImageBtn">Remove Image</button>
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary">Add Product</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-      <!-- Analytics Page -->
-      <div id="analytics" class="page-content">
-        <header>
-          <h1>Analytics</h1>
-        </header>
-
-        <section class="analytics-grid">
-          <div class="analytics-card">
-            <h3>Sales Overview</h3>
-            <div class="chart-container">
-              <canvas id="salesChart"></canvas>
-            </div>
-          </div>
-
-          <div class="analytics-card">
-            <h3>Customer Demographics</h3>
-            <div class="chart-container">
-              <canvas id="demographicsChart"></canvas>
-            </div>
-          </div>
-
-          <div class="analytics-card">
-            <h3>Product Performance</h3>
-            <div class="chart-container">
-              <canvas id="productsChart"></canvas>
-            </div>
-          </div>
-
-          <div class="analytics-card">
-            <h3>Revenue by Category</h3>
-            <div class="chart-container">
-              <canvas id="revenueChart"></canvas>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-  </div>
-
   <!-- Add Product Modal dengan Upload Foto -->
   <div class="modal" id="addProductModal">
-    <div class="modal-content">
-      <div class="modal-header">
+    <div class="modal-content" style="max-width: 900px; padding: 0;">
+      <div class="modal-header" style="padding: 25px 40px;">
         <h2 class="modal-title">Add New Product</h2>
         <button class="close-btn" id="closeModalBtn">&times;</button>
       </div>
-      <form id="productForm">
-        <div class="form-group">
+      <form id="productForm" style="padding: 30px 40px;">
+        <div class="form-group" style="padding: 0 20px; margin-bottom: 25px;">
           <label class="form-label" for="productName">Product Name</label>
           <input type="text" id="productName" class="form-input" placeholder="Enter product name" required>
         </div>
-        <div class="form-group">
+        <div class="form-group" style="padding: 0 20px; margin-bottom: 25px;">
           <label class="form-label" for="productCategory">Category</label>
           <select id="productCategory" class="form-select" required>
             <option value="">Select category</option>
@@ -656,11 +477,11 @@
             <option value="Tanaman Hias">Tanaman Hias</option>
           </select>
         </div>
-        <div class="form-group">
+        <div class="form-group" style="padding: 0 20px; margin-bottom: 25px;">
           <label class="form-label" for="productPrice">Price (Rp)</label>
           <input type="number" id="productPrice" class="form-input" placeholder="Enter price" min="0" step="1000" required>
         </div>
-        <div class="form-group">
+        <div class="form-group" style="padding: 0 20px; margin-bottom: 25px;">
           <label class="form-label" for="productStock">Stock Status</label>
           <select id="productStock" class="form-select" required>
             <option value="">Select stock status</option>
@@ -671,7 +492,7 @@
         </div>
         
         <!-- Bagian Upload Foto yang Baru -->
-        <div class="form-group">
+        <div class="form-group" style="padding: 0 20px; margin-bottom: 25px;">
           <label class="form-label">Product Image</label>
           <div class="file-upload-container" id="fileUploadContainer">
             <div class="file-upload-icon">
@@ -690,7 +511,7 @@
           </div>
         </div>
 
-        <div class="form-actions">
+        <div class="form-actions" style="padding: 0 20px;">
           <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
           <button type="submit" class="btn btn-primary">Add Product</button>
         </div>
