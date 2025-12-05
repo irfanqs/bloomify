@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Order System</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .success { color: green; padding: 10px; background: #d4edda; border-radius: 5px; margin: 10px 0; }
+        .error { color: red; padding: 10px; background: #f8d7da; border-radius: 5px; margin: 10px 0; }
+        button { background: #E05780; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #c04567; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Order System</h1>
+    <p>Klik tombol di bawah untuk mengirim test order ke database</p>
+    
+    <button onclick="testOrder()">Test Buat Pesanan</button>
+    
+    <div id="result"></div>
+    
+    <script>
+        async function testOrder() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Mengirim test order...</p>';
+            
+            const testData = {
+                orderNumber: 'TEST-' + Date.now(),
+                customerName: 'Test Customer',
+                customerPhone: '08123456789',
+                customerEmail: 'test@bloomify.com',
+                shippingAddress: 'Jl. Test No. 123',
+                shippingCity: 'Jakarta',
+                shippingPostalCode: '12345',
+                paymentMethod: 'Bank Transfer',
+                subtotal: 150000,
+                shippingCost: 15000,
+                discount: 0,
+                totalAmount: 165000,
+                items: [
+                    { name: 'Buket Mawar Merah', price: 150000, quantity: 1 }
+                ],
+                notes: 'Test order dari sistem'
+            };
+            
+            try {
+                const response = await fetch('save_order.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            <h3>✅ Berhasil!</h3>
+                            <p>Order berhasil disimpan ke database</p>
+                            <pre>${JSON.stringify(result.data, null, 2)}</pre>
+                        </div>
+                        <p>Cek database dengan query:</p>
+                        <pre>SELECT * FROM orders WHERE order_number = '${result.data.orderNumber}';</pre>
+                        <p><a href="admin_orders.php" target="_blank">Lihat di Admin Panel</a></p>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="error">
+                            <h3>❌ Gagal!</h3>
+                            <p>${result.message}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h3>❌ Error!</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

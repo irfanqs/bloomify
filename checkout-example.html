@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Bloomify</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8b4789;
+        }
+        
+        .form-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .form-section h3 {
+            color: #8b4789;
+            margin-bottom: 15px;
+        }
+        
+        .order-summary {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .order-summary h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .summary-total {
+            font-weight: bold;
+            font-size: 18px;
+            color: #8b4789;
+            padding-top: 15px;
+        }
+        
+        .btn-checkout {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #8b4789 0%, #a855a8 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .btn-checkout:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 71, 137, 0.3);
+        }
+        
+        .btn-checkout:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .payment-method {
+            border: 2px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover {
+            border-color: #8b4789;
+        }
+        
+        .payment-method input[type="radio"] {
+            margin-right: 8px;
+        }
+        
+        .payment-method.selected {
+            border-color: #8b4789;
+            background: #f9f5f9;
+        }
+        
+        @media (max-width: 768px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-shopping-bag"></i> Checkout</h1>
+        
+        <form id="checkoutForm" class="checkout-grid">
+            <!-- Left Column: Form -->
+            <div class="checkout-form">
+                <!-- Customer Information -->
+                <div class="form-section">
+                    <h3>Informasi Pelanggan</h3>
+                    <div class="form-group">
+                        <label>Nama Lengkap *</label>
+                        <input type="text" name="customer_name" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" name="customer_email" id="customerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor Telepon/WhatsApp *</label>
+                        <input type="tel" name="customer_phone" id="customerPhone" required placeholder="08xxxxxxxxxx">
+                    </div>
+                </div>
+                
+                <!-- Shipping Information -->
+                <div class="form-section">
+                    <h3>Alamat Pengiriman</h3>
+                    <div class="form-group">
+                        <label>Alamat Lengkap *</label>
+                        <textarea name="shipping_address" id="shippingAddress" rows="3" required placeholder="Jalan, Nomor Rumah, RT/RW, Kelurahan, Kecamatan"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kota/Kabupaten *</label>
+                        <input type="text" name="shipping_city" id="shippingCity" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Provinsi *</label>
+                        <select name="shipping_province" id="shippingProvince" required>
+                            <option value="">Pilih Provinsi</option>
+                            <option value="DKI Jakarta">DKI Jakarta</option>
+                            <option value="Jawa Barat">Jawa Barat</option>
+                            <option value="Jawa Tengah">Jawa Tengah</option>
+                            <option value="Jawa Timur">Jawa Timur</option>
+                            <option value="Banten">Banten</option>
+                            <option value="Yogyakarta">Yogyakarta</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Kode Pos</label>
+                        <input type="text" name="shipping_postal_code" id="shippingPostalCode">
+                    </div>
+                </div>
+                
+                <!-- Payment Method -->
+                <div class="form-section">
+                    <h3>Metode Pembayaran</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method" onclick="selectPayment('transfer')">
+                            <input type="radio" name="payment_method" value="bank_transfer" id="paymentTransfer">
+                            <label for="paymentTransfer">
+                                <i class="fas fa-university"></i><br>
+                                Transfer Bank
+                            </label>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('cod')">
+                            <input type="radio" name="payment_method" value="cod" id="paymentCOD">
+                            <label for="paymentCOD">
+                                <i class="fas fa-money-bill-wave"></i><br>
+                                COD
+                            </label>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('ewallet')">
+                            <input type="radio" name="payment_method" value="e-wallet" id="paymentEwallet">
+                            <label for="paymentEwallet">
+                                <i class="fas fa-mobile-alt"></i><br>
+                                E-Wallet
+                            </label>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('qris')">
+                            <input type="radio" name="payment_method" value="qris" id="paymentQRIS">
+                            <label for="paymentQRIS">
+                                <i class="fas fa-qrcode"></i><br>
+                                QRIS
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Notes -->
+                <div class="form-section">
+                    <h3>Catatan Pesanan (Opsional)</h3>
+                    <div class="form-group">
+                        <textarea name="notes" id="orderNotes" rows="3" placeholder="Catatan khusus untuk pesanan Anda..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Order Summary -->
+            <div class="order-summary">
+                <h3>Ringkasan Pesanan</h3>
+                <div id="orderItems">
+                    <!-- Items will be populated by JavaScript -->
+                </div>
+                <div class="summary-item">
+                    <span>Subtotal:</span>
+                    <span id="summarySubtotal">Rp 0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Ongkir:</span>
+                    <span id="summaryShipping">Rp 15.000</span>
+                </div>
+                <div class="summary-item summary-total">
+                    <span>Total:</span>
+                    <span id="summaryTotal">Rp 0</span>
+                </div>
+                
+                <button type="submit" class="btn-checkout">
+                    <i class="fas fa-lock"></i> Buat Pesanan
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Notification styles -->
+    <style>
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .notification-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .notification-error {
+            background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+            color: white;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+    
+    <script>
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const existing = document.querySelector('.notification');
+            if(existing) existing.remove();
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span style="margin-left: 10px;">${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+        
+        // Payment method selection
+        function selectPayment(method) {
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+        
+        // Sample cart items (biasanya dari localStorage atau session)
+        const cartItems = [
+            {
+                name: 'Rose Bouquet Premium',
+                sku: 'ROSE-001',
+                image: 'rose.jpg',
+                quantity: 2,
+                price: 350000
+            },
+            {
+                name: 'Tulip Arrangement',
+                sku: 'TULIP-002',
+                image: 'tulip.jpg',
+                quantity: 1,
+                price: 450000
+            }
+        ];
+        
+        // Populate order items
+        function populateOrderItems() {
+            const container = document.getElementById('orderItems');
+            container.innerHTML = '';
+            
+            cartItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'summary-item';
+                div.innerHTML = `
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span>${formatCurrency(item.price * item.quantity)}</span>
+                `;
+                container.appendChild(div);
+            });
+            
+            updateSummary();
+        }
+        
+        // Update order summary
+        function updateSummary() {
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 15000;
+            const total = subtotal + shipping;
+            
+            document.getElementById('summarySubtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('summaryShipping').textContent = formatCurrency(shipping);
+            document.getElementById('summaryTotal').textContent = formatCurrency(total);
+        }
+        
+        // Format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+        
+        // Initialize
+        populateOrderItems();
+    </script>
+    
+    <!-- Load checkout integration -->
+    <script src="js/newsletter-checkout.js"></script>
+    
+    <script>
+        // Handle checkout form submission
+        document.getElementById('checkoutForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.btn-checkout');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            // Collect form data
+            const formData = {
+                customer_name: document.getElementById('customerName').value,
+                customer_email: document.getElementById('customerEmail').value,
+                customer_phone: document.getElementById('customerPhone').value,
+                shipping_address: document.getElementById('shippingAddress').value,
+                shipping_city: document.getElementById('shippingCity').value,
+                shipping_province: document.getElementById('shippingProvince').value,
+                shipping_postal_code: document.getElementById('shippingPostalCode').value,
+                payment_method: document.querySelector('input[name="payment_method"]:checked')?.value,
+                notes: document.getElementById('orderNotes').value,
+                items: cartItems
+            };
+            
+            // Calculate totals
+            const totals = BloomifyCheckout.calculateTotal(cartItems, 15000);
+            formData.subtotal = totals.subtotal;
+            formData.shipping_cost = totals.shipping_cost;
+            formData.tax = totals.tax;
+            formData.discount = totals.discount;
+            formData.total_amount = totals.total;
+            
+            // Validate form
+            const validation = BloomifyCheckout.validateCheckoutForm(formData);
+            
+            if(!validation.valid) {
+                showNotification(validation.errors.join('<br>'), 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-lock"></i> Buat Pesanan';
+                return;
+            }
+            
+            // Submit order
+            const result = await BloomifyCheckout.createOrder(formData);
+            
+            if(result.success) {
+                showNotification('Pesanan berhasil dibuat! Order Number: ' + result.order_number, 'success');
+                
+                // Redirect to order confirmation
+                setTimeout(() => {
+                    window.location.href = `order-success.html?order=${result.order_number}`;
+                }, 2000);
+            } else {
+                showNotification(result.message, 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-lock"></i> Buat Pesanan';
+            }
+        });
+    </script>
+</body>
+</html>

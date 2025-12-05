@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #f0f0f0; 
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        /* Style maskot dengan prioritas tinggi */
+        #testMascot {
+            position: fixed !important;
+            bottom: 30px !important;
+            right: 30px !important;
+            width: 100px !important;
+            height: 100px !important;
+            background: red !important;
+            border: 5px solid blue !important;
+            z-index: 999999 !important;
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        .info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <h1>🔍 Debug Maskot Bloomify</h1>
+        <p><strong>Jika kotak merah dengan border biru TIDAK terlihat di pojok kanan bawah, berarti ada masalah browser/CSS fundamental.</strong></p>
+        <p>Scroll ke bawah untuk melihat hasil debugging...</p>
+    </div>
+    
+    <!-- Maskot Test Simple -->
+    <div id="testMascot">TEST</div>
+    
+    <div class="info" style="margin-top: 400px;">
+        <h2>📊 Hasil Debugging:</h2>
+        <div id="debugInfo"></div>
+    </div>
+    
+    <script>
+        const mascot = document.getElementById('testMascot');
+        const debugInfo = document.getElementById('debugInfo');
+        
+        const info = {
+            'Element exists': mascot ? '✅ YES' : '❌ NO',
+            'Display': window.getComputedStyle(mascot).display,
+            'Position': window.getComputedStyle(mascot).position,
+            'Bottom': window.getComputedStyle(mascot).bottom,
+            'Right': window.getComputedStyle(mascot).right,
+            'Z-index': window.getComputedStyle(mascot).zIndex,
+            'Opacity': window.getComputedStyle(mascot).opacity,
+            'Visibility': window.getComputedStyle(mascot).visibility,
+            'Width': window.getComputedStyle(mascot).width,
+            'Height': window.getComputedStyle(mascot).height,
+            'Background': window.getComputedStyle(mascot).background,
+        };
+        
+        let html = '<ul style="list-style: none;">';
+        for (let key in info) {
+            html += `<li style="padding: 5px 0;"><strong>${key}:</strong> ${info[key]}</li>`;
+        }
+        html += '</ul>';
+        
+        debugInfo.innerHTML = html;
+        
+        console.log('🔍 MASKOT DEBUG INFO:', info);
+    </script>
+</body>
+</html>

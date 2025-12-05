@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voucher & Promo - Bloomify</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* VARIABLES */
+        :root {
+            --pink-light: #FADDE1;
+            --pink-medium: #FFCAD4;
+            --pink-medium-dark: #FFC4D6;
+            --pink-dark: #FF97B7;
+            --pink-darker: #FF7AA2;
+            --pink-deep: #E05780;
+            --white: #FFFFFF;
+        }
+
+        /* MENGAPLIKASIKAN FONT POPPINS KE SELURUH WEBSITE */
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--white);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--pink-darker);
+            color: var(--white);
+            border: 2px solid var(--pink-darker);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--pink-deep);
+            border-color: var(--pink-deep);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(224, 87, 128, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--pink-darker);
+            border: 2px solid var(--pink-darker);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--pink-darker);
+            color: var(--white);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--pink-deep);
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--pink-light), var(--pink-deep));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* HEADER STYLES */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo .icon {
+            font-size: 1.8rem;
+            color: var(--pink-darker);
+        }
+
+        .logo .text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--pink-deep);
+        }
+
+        .logo .highlight {
+            color: var(--pink-darker);
+        }
+
+        nav ul {
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            color: #555;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--pink-deep);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--pink-deep);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-actions a {
+            margin-left: 20px;
+            font-size: 1.2rem;
+            color: #555;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .header-actions a:hover {
+            color: var(--pink-deep);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--pink-deep);
+            cursor: pointer;
+        }
+
+        /* VOUCHER HEADER */
+        .voucher-header {
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-medium) 100%);
+            border-radius: 15px;
+        }
+
+        .voucher-header h2 {
+            font-size: 2.5rem;
+            color: var(--pink-deep);
+            margin-bottom: 15px;
+        }
+
+        .voucher-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* VOUCHER CATEGORIES */
+        .voucher-categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .voucher-category {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--pink-light);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .voucher-category.active {
+            background: var(--pink-deep);
+            color: white;
+            border-color: var(--pink-deep);
+        }
+
+        .voucher-category:hover:not(.active) {
+            border-color: var(--pink-darker);
+            color: var(--pink-darker);
+        }
+
+        /* VOUCHER GRID */
+        .voucher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .voucher-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .voucher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .voucher-card.featured {
+            border-color: var(--pink-darker);
+            position: relative;
+        }
+
+        .voucher-card.featured::before {
+            content: 'FEATURED';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--pink-deep);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        /* VOUCHER CARD HEADER */
+        .voucher-card-header {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-darker) 100%);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .voucher-card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: white;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .voucher-discount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .voucher-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .voucher-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* VOUCHER CARD BODY */
+        .voucher-card-body {
+            padding: 30px 20px 20px;
+        }
+
+        .voucher-code {
+            background: var(--pink-light);
+            border: 2px dashed var(--pink-medium);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .voucher-code-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--pink-deep);
+            letter-spacing: 2px;
+        }
+
+        .copy-voucher-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--pink-darker);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .copy-voucher-btn:hover {
+            background: var(--pink-deep);
+        }
+
+        /* VOUCHER TERMS */
+        .voucher-terms {
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .voucher-terms ul {
+            margin-left: 15px;
+        }
+
+        .voucher-terms li {
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        .voucher-terms li:before {
+            content: "•";
+            color: var(--pink-darker);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* VOUCHER EXPIRY */
+        .voucher-expiry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .expiry-date.text-danger {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        /* VOUCHER ACTIONS */
+        .voucher-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-copy-voucher, .btn-use-voucher {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-copy-voucher {
+            background: white;
+            border: 2px solid var(--pink-darker);
+            color: var(--pink-darker);
+        }
+
+        .btn-copy-voucher:hover {
+            background: var(--pink-light);
+        }
+
+        .btn-use-voucher {
+            background: var(--pink-darker);
+            color: white;
+        }
+
+        .btn-use-voucher:hover {
+            background: var(--pink-deep);
+        }
+
+        .btn-use-voucher.claimed {
+            background: #ddd;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        .btn-use-voucher.expired {
+            background: #ff6b6b;
+            color: white;
+            cursor: not-allowed;
+        }
+
+        /* VOUCHER EMPTY STATE */
+        .voucher-empty {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .voucher-empty i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .voucher-empty h3 {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .voucher-empty p {
+            color: #888;
+            margin-bottom: 25px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* VOUCHER CLAIM SECTION */
+        .voucher-claim-section {
+            background: var(--pink-light);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .voucher-claim-section h3 {
+            color: var(--pink-deep);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .claim-voucher-form {
+            display: flex;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .claim-voucher-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid var(--pink-medium);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .claim-voucher-input:focus {
+            outline: none;
+            border-color: var(--pink-darker);
+        }
+
+        .btn-claim-voucher {
+            background: var(--pink-darker);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-claim-voucher:hover {
+            background: var(--pink-deep);
+        }
+
+        /* NOTIFICATION */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--pink-deep);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1002;
+            font-weight: 500;
+            transform: translateX(100%) scale(0.9);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            opacity: 0;
+        }
+
+        .notification.show {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+        }
+
+        .notification-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .notification-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .notification-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #333;
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--pink-medium);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--pink-medium);
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: opacity 0.3s, color 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--pink-medium);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--pink-medium);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+            
+            .voucher-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .voucher-categories {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .claim-voucher-form {
+                flex-direction: column;
+            }
+            
+            .voucher-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .voucher-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NOTIFICATION -->
+    <div class="notification" id="notification"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="icon"><i class="fas fa-seedling"></i></span>
+                <span class="text">Blo<span class="highlight">mmi</span>fy</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="home_page.html" class="nav-home">Beranda</a></li>
+                    <li><a href="products2.html" class="">Semua Produk</a></li>
+                    <li><a href="recomendasi2.html" class="">Rekomendasi</a></li>
+                    <li><a href="home_page.html#categories" class="nav-categories">Kategori</a></li>
+                    <li><a href="education3.html" class="">Edukasi</a></li>
+                    <li><a href="surat2.html" class="">Surat</a></li>
+                    <li><a href="contact2.html" class="">Kontak</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="search.html" title="Pencarian">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="wishlist.html" title="Wishlist">
+                    <i class="far fa-heart"></i>
+                </a>
+                <a href="cart.html" title="Keranjang">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+                <a href="profile.html" title="Akun">
+                    <i class="far fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- VOUCHER SECTION -->
+    <section class="voucher-section">
+        <div class="container">
+            <div class="voucher-header">
+                <h2><i class="fas fa-ticket-alt"></i> Voucher & Promo Bloomify</h2>
+                <p>Dapatkan diskon spesial dan penawaran menarik untuk pembelian bunga di Bloomify</p>
+            </div>
+            
+            <div class="voucher-categories" id="voucherCategories">
+                <div class="voucher-category active" data-category="all">Semua Voucher</div>
+                <div class="voucher-category" data-category="discount">Diskon</div>
+                <div class="voucher-category" data-category="shipping">Gratis Ongkir</div>
+                <div class="voucher-category" data-category="special">Spesial Event</div>
+                <div class="voucher-category" data-category="new">New Member</div>
+            </div>
+            
+            <div class="voucher-grid" id="voucherGrid">
+                <!-- Voucher akan di-render melalui JavaScript -->
+            </div>
+            
+            <div class="voucher-claim-section">
+                <h3><i class="fas fa-gift"></i> Klaim Voucher Spesial</h3>
+                <div class="claim-voucher-form">
+                    <input type="text" class="claim-voucher-input" id="claimVoucherInput" placeholder="Masukkan kode voucher">
+                    <button class="btn-claim-voucher" id="claimVoucherBtn">Klaim Voucher</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Bloomify</h3>
+                    <p>Toko bunga online terpercaya dengan kualitas bunga terbaik untuk setiap momen spesial Anda.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Produk</h3>
+                    <ul class="footer-links">
+                        <li><a href="category-buket.html">Buket Bunga</a></li>
+                        <li><a href="category-potong.html">Bunga Potong</a></li>
+                        <li><a href="category-rangkaian.html">Rangkaian Bunga</a></li>
+                        <li><a href="category-hias.html">Tanaman Hias</a></li>
+                        <li><a href="products.html">Semua Produk</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cara Memesan</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                        <li><a href="#">Pembayaran</a></li>
+                        <li><a href="voucher.html" class="active">Voucher & Promo</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Bunga Indah No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> info@bloomify.com</li>
+                        <li><i class="fas fa-clock"></i> Buka Setiap Hari: 08.00 - 20.00 WIB</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bloomify. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data voucher
+        const vouchers = {
+            "BLOOMIFY30": {
+                code: "BLOOMIFY30",
+                discount: 30,
+                type: "percentage",
+                minPurchase: 300000,
+                maxDiscount: 100000,
+                category: "discount",
+                description: "Diskon Spesial Hari Ibu",
+                expiry: "2023-12-31",
+                applicableProducts: ["all"]
+            },
+            "FREESHIPJKT": {
+                code: "FREESHIPJKT",
+                discount: 0,
+                type: "free_shipping",
+                minPurchase: 200000,
+                category: "shipping",
+                description: "Gratis Pengiriman Jakarta",
+                expiry: "2023-09-15",
+                applicableProducts: ["all"]
+            },
+            "ANNIV25": {
+                code: "ANNIV25",
+                discount: 25,
+                type: "percentage",
+                minPurchase: 250000,
+                maxDiscount: 75000,
+                category: "special",
+                description: "Special Anniversary",
+                expiry: "2023-09-30",
+                applicableProducts: ["all"]
+            },
+            "WELCOME15": {
+                code: "WELCOME15",
+                discount: 15,
+                type: "percentage",
+                minPurchase: 0,
+                maxDiscount: 50000,
+                category: "new",
+                description: "Welcome Discount",
+                expiry: "2023-12-31",
+                applicableProducts: ["all"]
+            },
+            "WEEKEND20": {
+                code: "WEEKEND20",
+                discount: 20,
+                type: "percentage",
+                minPurchase: 150000,
+                maxDiscount: 60000,
+                category: "discount",
+                description: "Weekend Special",
+                expiry: "2023-12-31",
+                applicableProducts: ["all"]
+            },
+            "VALENTINE35": {
+                code: "VALENTINE35",
+                discount: 35,
+                type: "percentage",
+                minPurchase: 350000,
+                maxDiscount: 150000,
+                category: "special",
+                description: "Valentine Special",
+                expiry: "2024-02-14",
+                applicableProducts: ["all"]
+            },
+            "BLOOMIFY50": {
+                code: "BLOOMIFY50",
+                discount: 50,
+                type: "percentage",
+                minPurchase: 500000,
+                maxDiscount: 250000,
+                category: "discount",
+                description: "Diskon Mega Sale",
+                expiry: "2023-12-25",
+                applicableProducts: ["all"]
+            }
+        };
+
+        // Voucher yang sudah diklaim user
+        let userVouchers = JSON.parse(localStorage.getItem('bloomifyUserVouchers')) || [];
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification notification-${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Fungsi untuk memformat tanggal
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Fungsi untuk mendapatkan deskripsi voucher
+        function getVoucherDescription(voucher) {
+            if (voucher.type === 'free_shipping') {
+                return 'Untuk seluruh wilayah Jakarta dan sekitarnya';
+            } else {
+                return `Untuk semua produk bunga${voucher.minPurchase > 0 ? ` (min. pembelian Rp ${voucher.minPurchase.toLocaleString()})` : ''}`;
+            }
+        }
+
+        // Fungsi untuk mendapatkan syarat voucher
+        function getVoucherTerms(voucher) {
+            let terms = '';
+            
+            if (voucher.minPurchase > 0) {
+                terms += `<li>Minimum pembelian Rp ${voucher.minPurchase.toLocaleString()}</li>`;
+            }
+            
+            if (voucher.type === 'free_shipping') {
+                terms += `<li>Berlaku untuk pengiriman di Jakarta, Bogor, Depok, Tangerang, Bekasi</li>`;
+                terms += `<li>Hanya untuk pengiriman reguler</li>`;
+            } else {
+                terms += `<li>Berlaku untuk semua produk</li>`;
+                if (voucher.maxDiscount) {
+                    terms += `<li>Maksimal diskon Rp ${voucher.maxDiscount.toLocaleString()}</li>`;
+                }
+            }
+            
+            terms += `<li>Tidak dapat digabung dengan promo lainnya</li>`;
+            terms += `<li>Berlaku hingga ${formatDate(voucher.expiry)}</li>`;
+            
+            return terms;
+        }
+
+        // Fungsi untuk merender voucher
+        function renderVouchers() {
+            const voucherGrid = document.getElementById('voucherGrid');
+            const activeCategory = document.querySelector('.voucher-category.active').getAttribute('data-category');
+            
+            // Filter voucher berdasarkan kategori
+            let filteredVouchers = Object.values(vouchers);
+            if (activeCategory !== 'all') {
+                filteredVouchers = filteredVouchers.filter(voucher => voucher.category === activeCategory);
+            }
+            
+            if (filteredVouchers.length === 0) {
+                voucherGrid.innerHTML = `
+                    <div class="voucher-empty">
+                        <i class="fas fa-ticket-alt"></i>
+                        <h3>Tidak ada voucher tersedia</h3>
+                        <p>Maaf, saat ini tidak ada voucher yang tersedia untuk kategori ini.</p>
+                        <button class="btn btn-primary" onclick="showAllVouchers()">Lihat Semua Voucher</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            voucherGrid.innerHTML = '';
+            
+            filteredVouchers.forEach(voucher => {
+                const isClaimed = userVouchers.includes(voucher.code);
+                const isExpired = new Date(voucher.expiry) < new Date();
+                
+                const voucherCard = document.createElement('div');
+                voucherCard.className = `voucher-card ${voucher.category === 'discount' ? 'featured' : ''}`;
+                voucherCard.setAttribute('data-category', voucher.category);
+                
+                let discountText = '';
+                if (voucher.type === 'free_shipping') {
+                    discountText = 'GRATIS ONGKIR';
+                } else {
+                    discountText = `${voucher.discount}% OFF`;
+                }
+                
+                voucherCard.innerHTML = `
+                    <div class="voucher-card-header">
+                        <div class="voucher-discount">${discountText}</div>
+                        <div class="voucher-title">${voucher.description}</div>
+                        <div class="voucher-description">${getVoucherDescription(voucher)}</div>
+                    </div>
+                    <div class="voucher-card-body">
+                        <div class="voucher-code">
+                            <div class="voucher-code-text">${voucher.code}</div>
+                            <button class="copy-voucher-btn" data-code="${voucher.code}">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="voucher-terms">
+                            <ul>
+                                ${getVoucherTerms(voucher)}
+                            </ul>
+                        </div>
+                        <div class="voucher-expiry">
+                            <span>Berlaku hingga:</span>
+                            <span class="expiry-date ${isExpired ? 'text-danger' : ''}">${formatDate(voucher.expiry)}</span>
+                        </div>
+                        <div class="voucher-actions">
+                            <button class="btn-copy-voucher" data-code="${voucher.code}">Salin Kode</button>
+                            <button class="btn-use-voucher ${isClaimed ? 'claimed' : ''} ${isExpired ? 'expired' : ''}" 
+                                    data-code="${voucher.code}"
+                                    ${isExpired ? 'disabled' : ''}>
+                                ${isClaimed ? 'Sudah Diklaim' : 'Gunakan'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                voucherGrid.appendChild(voucherCard);
+            });
+        }
+
+        // Fungsi untuk menampilkan semua voucher
+        function showAllVouchers() {
+            document.querySelectorAll('.voucher-category').forEach(cat => cat.classList.remove('active'));
+            document.querySelector('.voucher-category[data-category="all"]').classList.add('active');
+            renderVouchers();
+        }
+
+        // Fungsi untuk menyalin kode voucher
+        function copyVoucherCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                showNotification(`Kode voucher ${code} berhasil disalin!`);
+            }).catch(() => {
+                // Fallback untuk browser yang tidak support clipboard API
+                const tempInput = document.createElement('input');
+                tempInput.value = code;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showNotification(`Kode voucher ${code} berhasil disalin!`);
+            });
+        }
+
+        // Fungsi untuk menggunakan voucher
+        function useVoucher(code) {
+            if (!userVouchers.includes(code)) {
+                userVouchers.push(code);
+                localStorage.setItem('bloomifyUserVouchers', JSON.stringify(userVouchers));
+                showNotification(`Voucher ${code} berhasil diklaim!`);
+                renderVouchers();
+            } else {
+                showNotification(`Voucher ${code} sudah Anda klaim sebelumnya`);
+            }
+        }
+
+        // Fungsi untuk mengklaim voucher dengan kode
+        function claimVoucherByCode(code) {
+            const voucher = vouchers[code.toUpperCase()];
+            
+            if (!voucher) {
+                showNotification('Kode voucher tidak valid');
+                return;
+            }
+            
+            if (userVouchers.includes(voucher.code)) {
+                showNotification('Anda sudah mengklaim voucher ini sebelumnya');
+                return;
+            }
+            
+            const expiryDate = new Date(voucher.expiry);
+            if (expiryDate < new Date()) {
+                showNotification('Voucher sudah kadaluarsa');
+                return;
+            }
+            
+            useVoucher(voucher.code);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Toggle
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                document.getElementById('mainNav').classList.toggle('active');
+            });
+            
+            // Render voucher saat halaman dimuat
+            renderVouchers();
+            
+            // Filter kategori voucher
+            document.querySelectorAll('.voucher-category').forEach(category => {
+                category.addEventListener('click', function() {
+                    document.querySelectorAll('.voucher-category').forEach(cat => cat.classList.remove('active'));
+                    this.classList.add('active');
+                    renderVouchers();
+                });
+            });
+            
+            // Delegasi event untuk voucher
+            document.getElementById('voucherGrid').addEventListener('click', function(e) {
+                const target = e.target;
+                const voucherCard = target.closest('.voucher-card');
+                
+                if (!voucherCard) return;
+                
+                // Tombol salin kode
+                if (target.classList.contains('copy-voucher-btn') || target.classList.contains('btn-copy-voucher')) {
+                    const code = target.getAttribute('data-code') || target.closest('[data-code]').getAttribute('data-code');
+                    copyVoucherCode(code);
+                }
+                
+                // Tombol gunakan voucher
+                if (target.classList.contains('btn-use-voucher')) {
+                    const code = target.getAttribute('data-code');
+                    if (!target.classList.contains('claimed') && !target.classList.contains('expired')) {
+                        useVoucher(code);
+                    }
+                }
+            });
+            
+            // Klaim voucher dengan kode
+            document.getElementById('claimVoucherBtn').addEventListener('click', function() {
+                const code = document.getElementById('claimVoucherInput').value.trim();
+                if (code) {
+                    claimVoucherByCode(code);
+                    document.getElementById('claimVoucherInput').value = '';
+                } else {
+                    showNotification('Harap masukkan kode voucher');
+                }
+            });
+            
+            // Enter untuk klaim voucher
+            document.getElementById('claimVoucherInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('claimVoucherBtn').click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

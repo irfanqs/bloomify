@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter - Bloomify</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .newsletter-container {
+            background: white;
+            border-radius: 16px;
+            padding: 50px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        .newsletter-icon {
+            font-size: 64px;
+            color: #8b4789;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #8b4789;
+        }
+        
+        .btn-subscribe {
+            background: linear-gradient(135deg, #8b4789 0%, #a855a8 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .btn-subscribe:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(139, 71, 137, 0.3);
+        }
+        
+        .btn-subscribe:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .benefits {
+            margin-top: 40px;
+            text-align: left;
+        }
+        
+        .benefits h3 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-item i {
+            color: #8b4789;
+            font-size: 20px;
+            width: 30px;
+        }
+        
+        .benefit-item span {
+            color: #666;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .notification-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .notification-error {
+            background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+            color: white;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .newsletter-container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="newsletter-container">
+        <div class="newsletter-icon">
+            <i class="fas fa-envelope-open-text"></i>
+        </div>
+        
+        <h1>Berlangganan Newsletter</h1>
+        <p>Dapatkan update terbaru tentang produk bunga, tips perawatan, dan penawaran spesial langsung ke email Anda!</p>
+        
+        <form id="newsletterForm" class="newsletter-form" data-newsletter-form>
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="name" placeholder="Nama Lengkap (Opsional)">
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+            
+            <button type="submit" class="btn-subscribe">
+                <i class="fas fa-paper-plane"></i> Subscribe Sekarang
+            </button>
+        </form>
+        
+        <div class="benefits">
+            <h3>Kenapa Berlangganan?</h3>
+            
+            <div class="benefit-item">
+                <i class="fas fa-gift"></i>
+                <span>Dapatkan penawaran eksklusif dan diskon special</span>
+            </div>
+            
+            <div class="benefit-item">
+                <i class="fas fa-lightbulb"></i>
+                <span>Tips & trik merawat bunga dari ahlinya</span>
+            </div>
+            
+            <div class="benefit-item">
+                <i class="fas fa-bell"></i>
+                <span>Update produk dan koleksi terbaru</span>
+            </div>
+            
+            <div class="benefit-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Reminder untuk momen spesial</span>
+            </div>
+            
+            <div class="benefit-item">
+                <i class="fas fa-lock"></i>
+                <span>Email Anda aman dan tidak akan dibagikan</span>
+            </div>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 12px; color: #999;">
+            Dengan berlangganan, Anda menyetujui untuk menerima email marketing dari Bloomify. 
+            Anda dapat berhenti berlangganan kapan saja.
+        </p>
+    </div>
+    
+    <script>
+        function showNotification(message, type = 'info') {
+            const existing = document.querySelector('.notification');
+            if(existing) existing.remove();
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span style="margin-left: 10px;">${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+    </script>
+    
+    <!-- Load newsletter integration -->
+    <script src="js/newsletter-checkout.js"></script>
+</body>
+</html>

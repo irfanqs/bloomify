@@ -1,0 +1,2916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify - Toko Bunga Online Terpercaya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* VARIABLES */
+        :root {
+            --pink-light: #FADDE1;
+            --pink-medium: #FFCAD4;
+            --pink-medium-dark: #FFC4D6;
+            --pink-dark: #FF97B7;
+            --pink-darker: #FF7AA2;
+            --pink-deep: #E05780;
+            --white: #FFFFFF;
+        }
+
+        /* MENGAPLIKASIKAN FONT POPPINS KE SELURUH WEBSITE */
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* OVERLAY PENCARIAN */
+        .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1003;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .search-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-modal {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .search-overlay.active .search-modal {
+            transform: translateY(0);
+        }
+
+        .search-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-modal-header h3 {
+            color: var(--pink-deep);
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .close-search-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+        }
+
+        .close-search-modal:hover {
+            color: var(--pink-deep);
+        }
+
+        .search-modal-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--pink-light);
+            border-radius: 30px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .search-modal-input:focus {
+            outline: none;
+            border-color: var(--pink-darker);
+        }
+
+        .search-modal-results {
+            max-height: 300px;
+            overflow-y: auto;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .search-modal-result-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-modal-result-item:hover {
+            background: var(--pink-light);
+        }
+
+        .search-modal-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-modal-result-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 15px;
+            background: var(--pink-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink-deep);
+            flex-shrink: 0;
+        }
+
+        .search-modal-result-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .search-modal-result-info {
+            flex: 1;
+        }
+
+        .search-modal-result-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .search-modal-result-price {
+            color: var(--pink-deep);
+            font-weight: 700;
+        }
+
+        .search-modal-result-category {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 3px;
+        }
+
+        .search-modal-empty {
+            padding: 30px;
+            text-align: center;
+            color: #777;
+        }
+
+        .search-modal-empty i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+            display: block;
+        }
+
+        /* LOGO STYLES */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo .icon {
+            font-size: 1.8rem;
+            color: var(--pink-darker);
+        }
+
+        .logo .text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--pink-deep);
+        }
+
+        .logo .highlight {
+            color: var(--pink-darker);
+        }
+
+        /* MASKOT BLOOMIFY STYLES */
+        .bloomify-mascot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            z-index: 9999;
+            transition: transform 0.3s ease;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .bloomify-mascot:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+
+        .bloomify-mascot.dragging {
+            transition: none;
+            opacity: 0.9;
+        }
+
+        .mascot-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .mascot-body {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--pink-medium), var(--pink-darker));
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: float 3s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .bloomify-mascot:hover .mascot-body {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(224, 87, 128, 0.4);
+            background: linear-gradient(135deg, var(--pink-medium), #FFD166, var(--pink-darker));
+        }
+
+        .bloomify-mascot:active .mascot-body {
+            transform: scale(1.05);
+        }
+
+        .mascot-face {
+            position: relative;
+            width: 60px;
+            height: 45px;
+        }
+
+        .mascot-eyes {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 5px;
+        }
+
+        .mascot-eye {
+            width: 18px;
+            height: 18px;
+            background-color: white;
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mascot-eye::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #333;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .bloomify-mascot:hover .mascot-eye:nth-child(1) {
+            background-color: transparent;
+            transform: scale(1.2);
+        }
+
+        .bloomify-mascot:hover .mascot-eye:nth-child(1)::after {
+            content: '>';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 20px;
+            font-weight: bold;
+            transform: none;
+            animation: wink 0.5s ease;
+        }
+
+        .bloomify-mascot:hover .mascot-eye:nth-child(2) {
+            transform: scale(1.1);
+        }
+
+        .mascot-mouth {
+            width: 25px;
+            height: 10px;
+            background-color: var(--pink-deep);
+            border-radius: 0 0 15px 15px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .bloomify-mascot:hover .mascot-mouth {
+            height: 12px;
+            width: 30px;
+            border-radius: 0 0 20px 20px;
+            background-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        @keyframes wink {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .mascot-cheeks {
+            position: absolute;
+            width: 100%;
+            top: 30px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 8px;
+        }
+
+        .mascot-cheek {
+            width: 10px;
+            height: 6px;
+            background-color: rgba(255, 150, 150, 0.6);
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .bloomify-mascot:hover .mascot-cheek {
+            opacity: 1;
+            transform: scale(1.3);
+        }
+
+        .mascot-petals {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mascot-petal {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: var(--pink-light);
+            border-radius: 50% 50% 0 50%;
+            transform-origin: bottom center;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes ticket-spin {
+            0% { transform: rotate(0deg) translateY(-18px); }
+            25% { transform: rotate(90deg) translateY(-18px) scale(1.1); }
+            50% { transform: rotate(180deg) translateY(-18px); }
+            75% { transform: rotate(270deg) translateY(-18px) scale(1.1); }
+            100% { transform: rotate(360deg) translateY(-18px); }
+        }
+
+        .bloomify-mascot:hover .mascot-petal {
+            animation: ticket-spin 3s linear infinite;
+        }
+
+        .mascot-petal:nth-child(1) {
+            transform: rotate(0deg) translateY(-18px);
+        }
+
+        .mascot-petal:nth-child(2) {
+            transform: rotate(72deg) translateY(-18px);
+        }
+
+        .mascot-petal:nth-child(3) {
+            transform: rotate(144deg) translateY(-18px);
+        }
+
+        .mascot-petal:nth-child(4) {
+            transform: rotate(216deg) translateY(-18px);
+        }
+
+        .mascot-petal:nth-child(5) {
+            transform: rotate(288deg) translateY(-18px);
+        }
+
+        .mascot-message {
+            position: absolute;
+            bottom: 100%;
+            right: 0;
+            background-color: white;
+            padding: 12px 15px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 15px;
+            width: 200px;
+            font-size: 0.9rem;
+            color: #555;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .mascot-message::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid white;
+        }
+
+        .bloomify-mascot:hover .mascot-message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mascot-leaf {
+            position: absolute;
+            width: 16px;
+            height: 22px;
+            background-color: #8BC34A;
+            border-radius: 50% 0 50% 50%;
+            bottom: 6px;
+            left: 6px;
+            transform: rotate(-45deg);
+            transition: all 0.3s ease;
+        }
+
+        .bloomify-mascot:hover .mascot-leaf {
+            transform: rotate(-30deg) scale(1.1);
+        }
+
+        .mascot-sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 2s infinite;
+        }
+
+        .mascot-sparkle:nth-child(1) {
+            top: 15px;
+            right: 15px;
+            animation-delay: 0.5s;
+        }
+
+        .mascot-sparkle:nth-child(2) {
+            top: 25px;
+            left: 10px;
+            animation-delay: 1s;
+        }
+
+        .mascot-sparkle:nth-child(3) {
+            bottom: 20px;
+            right: 20px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% {
+                transform: scaleY(1);
+            }
+            95% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .mascot-eye::after {
+            animation: blink 3s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 122, 162, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 122, 162, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 122, 162, 0);
+            }
+        }
+
+        .mascot-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .mascot-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background-color: #FF6B6B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.2);
+            }
+        }
+
+        /* RESPONSIVE MASKOT */
+        @media (max-width: 768px) {
+            .bloomify-mascot {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .mascot-body {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .mascot-message {
+                width: 150px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--white);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--pink-darker);
+            color: var(--white);
+            border: 2px solid var(--pink-darker);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--pink-deep);
+            border-color: var(--pink-deep);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(224, 87, 128, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--pink-darker);
+            border: 2px solid var(--pink-darker);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--pink-darker);
+            color: var(--white);
+        }
+
+        section {
+            padding: 80px 0;
+            scroll-margin-top: 80px; /* Untuk offset saat scroll ke section */
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--pink-deep);
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--pink-light), var(--pink-deep));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* BANNER HARI PENTING - DIUBAH WARNA */
+        .event-banner {
+            background: linear-gradient(135deg, #FADDE1, #FFCAD4, #FFC4D6, #FF97B7, #FF7AA2, #E05780);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-banner-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .event-banner-icon {
+            font-size: 1.5rem;
+        }
+
+        .event-banner-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .event-banner-promo {
+            background: white;
+            color: var(--pink-deep);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* HEADER STYLES */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        nav ul {
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            color: #555;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--pink-deep);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--pink-deep);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-actions a {
+            margin-left: 20px;
+            font-size: 1.2rem;
+            color: #555;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .header-actions a:hover {
+            color: var(--pink-deep);
+        }
+
+        /* Counter untuk keranjang dan wishlist */
+        .cart-counter, .wishlist-counter {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--pink-deep);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--pink-deep);
+            cursor: pointer;
+        }
+
+        /* HERO SECTION - MODIFIKASI POSISI TEKS */
+        .hero {
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-medium) 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="%23FF97B7" opacity="0.1"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+            /* MODIFIKASI: Geser konten hero ke kiri */
+            padding-left: 30px;
+            margin-right: 20px;
+        }
+
+        .hero-text h2 {
+            font-size: 3.5rem;
+            color: var(--pink-deep);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+        }
+
+        /* FEATURED PRODUCTS */
+        .featured-products {
+            background-color: var(--white);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        /* TOMBOL WISHLIST BARU (seperti Shopee) */
+        .wishlist-btn {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ddd;
+            flex-shrink: 0;
+        }
+
+        .wishlist-btn:hover {
+            background: white;
+            border-color: var(--pink-darker);
+            color: var(--pink-darker);
+        }
+
+        .wishlist-btn.active {
+            color: var(--pink-deep);
+            border-color: var(--pink-deep);
+            background: white;
+        }
+
+        /* TOMBOL BELI SEKARANG */
+        .btn-buy-now {
+            background-color: var(--pink-deep);
+            color: var(--white);
+            border: 2px solid var(--pink-deep);
+            flex: 1;
+        }
+
+        .btn-buy-now:hover {
+            background-color: #c9446c;
+            border-color: #c9446c;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(192, 68, 108, 0.3);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: var(--pink-darker);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--pink-deep);
+            margin-right: 10px;
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-add-to-cart {
+            flex: 1;
+        }
+
+        /* CATEGORIES SECTION */
+        .categories {
+            background-color: var(--pink-light);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            padding: 30px 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--pink-darker);
+            margin-bottom: 15px;
+        }
+
+        .category-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .category-count {
+            color: #777;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            background-color: var(--white);
+        }
+
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slider {
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 20px;
+        }
+
+        .testimonial-content {
+            background-color: var(--pink-light);
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-content::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid var(--pink-light);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            background-color: var(--pink-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink-deep);
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: var(--pink-deep);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--pink-medium);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .testimonial-dot.active {
+            background-color: var(--pink-deep);
+        }
+
+        /* NEWSLETTER */
+        .newsletter {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-darker) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .newsletter p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 15px 30px;
+            background-color: var(--pink-deep);
+            color: var(--white);
+            border: none;
+            border-radius: 0 30px 30px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #d04a70;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #333;
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--pink-medium);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--pink-medium);
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: opacity 0.3s, color 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--pink-medium);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--pink-medium);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* HALAMAN TAMBAHAN - KERANJANG, WISHLIST, KATEGORI */
+        .page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 1001;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--pink-light);
+        }
+
+        .page-header h2 {
+            color: var(--pink-deep);
+            font-size: 2rem;
+        }
+
+        .close-page {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+        }
+
+        .close-page:hover {
+            color: var(--pink-deep);
+        }
+
+        /* HALAMAN KATEGORI */
+        .category-page .container {
+            max-width: 1200px;
+        }
+
+        .category-header {
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-medium) 100%);
+            border-radius: 15px;
+        }
+
+        .category-header h2 {
+            font-size: 2.5rem;
+            color: var(--pink-deep);
+            margin-bottom: 15px;
+        }
+
+        .category-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Responsive untuk tombol produk */
+        @media (max-width: 768px) {
+            .product-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-add-to-cart, .btn-buy-now {
+                width: 100%;
+            }
+            
+            .wishlist-btn {
+                align-self: center;
+                margin-top: 5px;
+            }
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                margin-bottom: 40px;
+                /* MODIFIKASI: Reset padding dan margin di mobile */
+                padding-left: 0;
+                margin-right: 0;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+            
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 30px;
+            }
+            
+            .category-header h2 {
+                font-size: 2rem;
+            }
+            
+            /* Responsive untuk overlay pencarian */
+            .search-modal {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .search-modal-header h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* FLAT ICONS STYLES */
+        .icon-flat {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+        }
+
+        .icon-search, .icon-wishlist, .icon-cart, .icon-user {
+            font-size: 1.2rem;
+            color: #555;
+            transition: color 0.3s;
+        }
+
+        .header-actions a:hover .icon-search,
+        .header-actions a:hover .icon-wishlist,
+        .header-actions a:hover .icon-cart,
+        .header-actions a:hover .icon-user {
+            color: var(--pink-deep);
+        }
+    </style>
+</head>
+<body>
+    <!-- OVERLAY PENCARIAN BARU -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-modal">
+            <div class="search-modal-header">
+                <h3>Cari Produk Bloomify</h3>
+                <button class="close-search-modal" id="closeSearchModal">✕</button>
+            </div>
+            <input type="text" class="search-modal-input" id="searchModalInput" placeholder="Ketik nama produk, kategori, atau manfaat bunga...">
+            <div class="search-modal-results" id="searchModalResults">
+                <div class="search-modal-empty">
+                    <i class="fas fa-search"></i>
+                    <p>Ketik di atas untuk mencari produk</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER HARI PENTING - WARNA DIUBAH DAN EMOJI DIGANTI -->
+    <div class="event-banner" id="eventBanner">
+        <div class="container event-banner-content">
+            <div class="event-banner-icon"><i class="fas fa-gift"></i></div>
+            <div class="event-banner-text">Hari Kemerdekaan Indonesia - Diskon 17% untuk semua produk!</div>
+            <div class="event-banner-promo">DISKON 17%</div>
+        </div>
+    </div>
+
+    <!-- MASKOT BLOOMIFY -->
+    <div class="bloomify-mascot" id="bloomifyMascot">
+        <div class="mascot-container">
+            <div class="mascot-notification"><i class="fas fa-ticket-alt"></i></div>
+            <div class="mascot-message">
+                <i class="fas fa-ticket-alt"></i> Klik saya untuk dapat voucher promo!
+            </div>
+            <div class="mascot-body mascot-pulse">
+                <div class="mascot-sparkle"></div>
+                <div class="mascot-sparkle"></div>
+                <div class="mascot-sparkle"></div>
+                <div class="mascot-leaf"></div>
+                <div class="mascot-petals">
+                    <div class="mascot-petal"></div>
+                    <div class="mascot-petal"></div>
+                    <div class="mascot-petal"></div>
+                    <div class="mascot-petal"></div>
+                    <div class="mascot-petal"></div>
+                </div>
+                <div class="mascot-face">
+                    <div class="mascot-cheeks">
+                        <div class="mascot-cheek"></div>
+                        <div class="mascot-cheek"></div>
+                    </div>
+                    <div class="mascot-eyes">
+                        <div class="mascot-eye"></div>
+                        <div class="mascot-eye"></div>
+                    </div>
+                    <div class="mascot-mouth"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="icon"><i class="fas fa-seedling"></i></span>
+                <span class="text">Blo<span class="highlight">mmi</span>fy</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#" class="nav-home">Beranda</a></li>
+                    <li><a href="products2.html" class="">Semua Produk</a></li>
+                    <li><a href="recomendasi2.html" class="">Rekomendasi</a></li>
+                    <li><a href="index.html" class="nav-categories">Kategori</a></li>
+                    <li><a href="education3.html" class="">Edukasi</a></li>
+                    <li><a href="surat2.html" class="">Surat</a></li>
+                    <li><a href="contact2.html" class="">Kontak</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="#" title="Pencarian" id="search-nav">
+                    <div class="icon-flat">
+                        <i class="fas fa-search icon-search"></i>
+                    </div>
+                </a>
+                <a href="#" id="wishlist-nav" title="Wishlist">
+                    <div class="icon-flat">
+                        <i class="far fa-heart icon-wishlist"></i>
+                        <span class="wishlist-counter">0</span>
+                    </div>
+                </a>
+                <a href="#" id="cart-nav" title="Keranjang">
+                    <div class="icon-flat">
+                        <i class="fas fa-shopping-cart icon-cart"></i>
+                        <span class="cart-counter">0</span>
+                    </div>
+                </a>
+                <a href="#" id="profile-nav" title="Akun">
+                    <div class="icon-flat">
+                        <i class="far fa-user icon-user"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="heroSection">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h2>Keindahan Bunga untuk Setiap Momen Spesial</h2>
+                <p>Bloomify menghadirkan rangkaian bunga terbaik dengan kualitas premium. Ekspresikan perasaan Anda melalui keindahan alam yang abadi.</p>
+                <div class="hero-buttons">
+                    <a href="products2.html" class="btn btn-primary nav-all-products">Belanja Sekarang</a>
+                    <a href="education3.html " class="btn btn-secondary nav-education">Pelajari Manfaat Bunga</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="image/bunga-pink-tumbnail (bloomify).jpg" alt="Bunga Bloomify" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 10px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Produk Unggulan</h2>
+                <p>Pilihan bunga terbaik dengan kualitas premium</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="image/buket-mawar-romantis (bloomify).jpg" alt="Buket Mawar Romantis">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Buket Bunga</div>
+                        <h3 class="product-name">Buket Mawar Romantis</h3>
+                        <div class="product-price">
+                            <span class="current-price">Rp 250.000</span>
+                            <span class="original-price">Rp 300.000</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-add-to-cart" data-product-id="1">Tambah ke Keranjang</button>
+                            <button class="btn btn-buy-now" data-product-id="1">Beli Sekarang</button>
+                            <button class="wishlist-btn" data-product-id="1"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="image/bunga-lili-elegan (bloomify).jpg" alt="Bunga Lili Elegan">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Bunga Potong</div>
+                        <h3 class="product-name">Bunga Lili Elegan</h3>
+                        <div class="product-price">
+                            <span class="current-price">Rp 180.000</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-add-to-cart" data-product-id="2">Tambah ke Keranjang</button>
+                            <button class="btn btn-buy-now" data-product-id="2">Beli Sekarang</button>
+                            <button class="wishlist-btn" data-product-id="2"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="image/bunga-anggrek-bulan-ungu (bloomify).jpg" alt="Bunga Anggrek Bulan Ungu">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Tanaman Hias</div>
+                        <h3 class="product-name">Bunga Anggrek Bulan</h3>
+                        <div class="product-price">
+                            <span class="current-price">Rp 320.000</span>
+                            <span class="original-price">Rp 350.000</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-add-to-cart" data-product-id="3">Tambah ke Keranjang</button>
+                            <button class="btn btn-buy-now" data-product-id="3">Beli Sekarang</button>
+                            <button class="wishlist-btn" data-product-id="3"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="image/rangkaian-bunga-segar (bloomify).jpg" alt="Rangkaian Bunga Segar">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Rangkaian Bunga</div>
+                        <h3 class="product-name">Rangkaian Bunga Segar</h3>
+                        <div class="product-price">
+                            <span class="current-price">Rp 420.000</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-add-to-cart" data-product-id="4">Tambah ke Keranjang</button>
+                            <button class="btn btn-buy-now" data-product-id="4">Beli Sekarang</button>
+                            <button class="wishlist-btn" data-product-id="4"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="image/buket-bunga-cute-pink (bloomify).jpg" alt="Buket Bunga Cute Pink">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Buket Bunga</div>
+                        <h3 class="product-name">Buket Bunga Lembut Elegan</h3>
+                        <div class="product-price">
+                            <span class="current-price">Rp 280.000</span>
+                            <span class="original-price">Rp 320.000</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-add-to-cart" data-product-id="5">Tambah ke Keranjang</button>
+                            <button class="btn btn-buy-now" data-product-id="5">Beli Sekarang</button>
+                            <button class="wishlist-btn" data-product-id="5"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="image/bunga-matahari (bloomify).jpg" alt="Bunga Matahari">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Bunga Potong</div>
+                        <h3 class="product-name">Bunga Matahari</h3>
+                        <div class="product-price">
+                            <span class="current-price">Rp 150.000</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-add-to-cart" data-product-id="6">Tambah ke Keranjang</button>
+                            <button class="btn btn-buy-now" data-product-id="6">Beli Sekarang</button>
+                            <button class="wishlist-btn" data-product-id="6"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="products2.html" class="btn btn-secondary nav-all-products">Lihat Semua Produk</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="categories" id="categoriesSection">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kategori Bunga</h2>
+                <p>Temukan bunga favorit Anda berdasarkan kategori</p>
+            </div>
+            
+            <div class="categories-grid">
+                <!-- Category 1 -->
+                <div class="category-card" data-category="buket">
+                    <div class="category-icon"><i class="fas fa-spa"></i></div>
+                    <h3 class="category-name">Buket Bunga</h3>
+                    <p class="category-count">24 Produk</p>
+                </div>
+                
+                <!-- Category 2 -->
+                <div class="category-card" data-category="potong">
+                    <div class="category-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 class="category-name">Bunga Potong</h3>
+                    <p class="category-count">18 Produk</p>
+                </div>
+                
+                <!-- Category 3 -->
+                <div class="category-card" data-category="rangkaian">
+                    <div class="category-icon"><i class="fas fa-seedling"></i></div>
+                    <h3 class="category-name">Rangkaian Bunga</h3>
+                    <p class="category-count">15 Produk</p>
+                </div>
+                
+                <!-- Category 4 -->
+                <div class="category-card" data-category="hias">
+                    <div class="category-icon"><i class="fab fa-pagelines"></i></div>
+                    <h3 class="category-name">Tanaman Hias</h3>
+                    <p class="category-count">22 Produk</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Kata Pelanggan</h2>
+                <p>Testimoni dari pelanggan setia Bloomify</p>
+            </div>
+            
+            <div class="testimonials-container">
+                <div class="testimonial-slider">
+                    <div class="testimonial-track" id="testimonialTrack">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                <p class="testimonial-text">"Bunga dari Bloomify selalu segar dan tahan lama. Pelayanannya juga sangat memuaskan. Terima kasih Bloomify!"</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">SD</div>
+                                    <div class="author-info">
+                                        <h4>Sari Dewi</h4>
+                                        <p>Jakarta</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                <p class="testimonial-text">"Pengiriman tepat waktu dan bunga yang saya pesan sangat indah. Istri saya sangat senang menerimanya. Recommended!"</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">AR</div>
+                                    <div class="author-info">
+                                        <h4>Andi Rahman</h4>
+                                        <p>Bandung</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                <p class="testimonial-text">"Kualitas bunga dari Bloomify memang premium. Saya sudah beberapa kali memesan dan selalu puas dengan hasilnya."</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">LM</div>
+                                    <div class="author-info">
+                                        <h4>Lia Maharani</h4>
+                                        <p>Surabaya</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-nav" id="testimonialNav">
+                    <span class="testimonial-dot active" data-slide="0"></span>
+                    <span class="testimonial-dot" data-slide="1"></span>
+                    <span class="testimonial-dot" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Berlangganan Newsletter</h2>
+            <p>Dapatkan informasi terbaru tentang produk, promo, dan tips merawat bunga langsung di email Anda.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Masukkan alamat email Anda" required>
+                <button type="submit">Berlangganan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Bloomify</h3>
+                    <p>Toko bunga online terpercaya dengan kualitas bunga terbaik untuk setiap momen spesial Anda.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Produk</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-category" data-category="buket">Buket Bunga</a></li>
+                        <li><a href="#" class="nav-category" data-category="potong">Bunga Potong</a></li>
+                        <li><a href="#" class="nav-category" data-category="rangkaian">Rangkaian Bunga</a></li>
+                        <li><a href="#" class="nav-category" data-category="hias">Tanaman Hias</a></li>
+                        <li><a href="#" class="nav-all-products">Semua Produk</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cara Memesan</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                        <li><a href="#">Pembayaran</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Bunga Indah No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> info@bloomify.com</li>
+                        <li><i class="fas fa-clock"></i> Buka Setiap Hari: 08.00 - 20.00 WIB</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bloomify. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- HALAMAN KATEGORI BUKET BUNGA -->
+    <div class="page category-page" id="categoryBuketPage">
+        <div class="container">
+            <div class="page-header">
+                <h2>Buket Bunga</h2>
+                <button class="close-page" id="closeCategoryBuket">✕</button>
+            </div>
+            <div class="category-header">
+                <h2><i class="fas fa-spa"></i> Buket Bunga</h2>
+                <p>Temukan buket bunga terbaik untuk setiap momen spesial Anda. Dari buket romantis hingga buket perayaan, kami memiliki pilihan yang sempurna untuk Anda.</p>
+            </div>
+            <div class="products-filter">
+                <div class="filter-options">
+                    <select id="sortByBuket">
+                        <option value="default">Urutkan</option>
+                        <option value="price-low">Harga Terendah</option>
+                        <option value="price-high">Harga Tertinggi</option>
+                        <option value="name">Nama A-Z</option>
+                    </select>
+                </div>
+                <div class="products-count" id="productsCountBuket">Menampilkan 2 produk</div>
+            </div>
+            <div class="products-grid" id="buketProductsGrid">
+                <!-- Produk buket bunga akan dimuat di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN KATEGORI BUNGA POTONG -->
+    <div class="page category-page" id="categoryPotongPage">
+        <div class="container">
+            <div class="page-header">
+                <h2>Bunga Potong</h2>
+                <button class="close-page" id="closeCategoryPotong">✕</button>
+            </div>
+            <div class="category-header">
+                <h2><i class="fas fa-leaf"></i> Bunga Potong</h2>
+                <p>Pilih bunga potong segar untuk dekorasi rumah atau hadiah spesial. Bunga-bunga kami dipetik langsung dari kebun untuk memastikan kesegaran maksimal.</p>
+            </div>
+            <div class="products-filter">
+                <div class="filter-options">
+                    <select id="sortByPotong">
+                        <option value="default">Urutkan</option>
+                        <option value="price-low">Harga Terendah</option>
+                        <option value="price-high">Harga Tertinggi</option>
+                        <option value="name">Nama A-Z</option>
+                    </select>
+                </div>
+                <div class="products-count" id="productsCountPotong">Menampilkan 2 produk</div>
+            </div>
+            <div class="products-grid" id="potongProductsGrid">
+                <!-- Produk bunga potong akan dimuat di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN KATEGORI RANGKAIAN BUNGA -->
+    <div class="page category-page" id="categoryRangkaianPage">
+        <div class="container">
+            <div class="page-header">
+                <h2>Rangkaian Bunga</h2>
+                <button class="close-page" id="closeCategoryRangkaian">✕</button>
+            </div>
+            <div class="category-header">
+                <h2><i class="fas fa-seedling"></i> Rangkaian Bunga</h2>
+                <p>Rangkaian bunga eksklusif untuk acara spesial seperti pernikahan, ulang tahun, atau acara perusahaan. Didesain oleh ahli florist kami dengan sentuhan elegan.</p>
+            </div>
+            <div class="products-filter">
+                <div class="filter-options">
+                    <select id="sortByRangkaian">
+                        <option value="default">Urutkan</option>
+                        <option value="price-low">Harga Terendah</option>
+                        <option value="price-high">Harga Tertinggi</option>
+                        <option value="name">Nama A-Z</option>
+                    </select>
+                </div>
+                <div class="products-count" id="productsCountRangkaian">Menampilkan 1 produk</div>
+            </div>
+            <div class="products-grid" id="rangkaianProductsGrid">
+                <!-- Produk rangkaian bunga akan dimuat di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN KATEGORI TANAMAN HIAS -->
+    <div class="page category-page" id="categoryHiasPage">
+        <div class="container">
+            <div class="page-header">
+                <h2>Tanaman Hias</h2>
+                <button class="close-page" id="closeCategoryHias">✕</button>
+            </div>
+            <div class="category-header">
+                <h2><i class="fab fa-pagelines"></i> Tanaman Hias</h2>
+                <p>Hijaukan ruangan Anda dengan tanaman hias yang indah dan mudah dirawat. Tanaman hias tidak hanya mempercantik ruangan tetapi juga meningkatkan kualitas udara.</p>
+            </div>
+            <div class="products-filter">
+                <div class="filter-options">
+                    <select id="sortByHias">
+                        <option value="default">Urutkan</option>
+                        <option value="price-low">Harga Terendah</option>
+                        <option value="price-high">Harga Tertinggi</option>
+                        <option value="name">Nama A-Z</option>
+                    </select>
+                </div>
+                <div class="products-count" id="productsCountHias">Menampilkan 1 produk</div>
+            </div>
+            <div class="products-grid" id="hiasProductsGrid">
+                <!-- Produk tanaman hias akan dimuat di sini -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Data produk lengkap
+    const products = {
+        1: { 
+            name: "Buket Mawar Romantis", 
+            price: 250000, 
+            originalPrice: 300000,
+            category: "buket",
+            image: "image/buket-mawar-romantis (bloomify).jpg",
+            colors: ["Merah", "Pink", "Putih"],
+            sizes: ["Kecil", "Sedang", "Besar"],
+            stock: 15
+        },
+        2: { 
+            name: "Bunga Lili Elegan", 
+            price: 180000, 
+            originalPrice: null,
+            category: "potong",
+            image: "image/bunga-lili-elegan (bloomify).jpg",
+            colors: ["Putih", "Kuning"],
+            sizes: ["Tangkai Tunggal", "Setengah Lusin", "Satu Lusin"],
+            stock: 20
+        },
+        3: { 
+            name: "Bunga Anggrek Bulan", 
+            price: 320000, 
+            originalPrice: 350000,
+            category: "hias",
+            image: "image/bunga-anggrek-bulan-ungu (bloomify).jpg",
+            colors: ["Ungu", "Putih", "Kuning"],
+            sizes: ["Kecil", "Sedang"],
+            stock: 8
+        },
+        4: { 
+            name: "Rangkaian Bunga Segar", 
+            price: 420000, 
+            originalPrice: null,
+            category: "rangkaian",
+            image: "image/rangkaian-bunga-segar (bloomify).jpg",
+            colors: ["Campuran", "Merah & Putih", "Pink & Ungu"],
+            sizes: ["Kecil", "Sedang", "Besar"],
+            stock: 12
+        },
+        5: { 
+            name: "Buket Lembut Elegan", 
+            price: 280000, 
+            originalPrice: 320000,
+            category: "buket",
+            image: "image/buket-bunga-cute-pink (bloomify).jpg",
+            colors: ["Pink", "Putih"],
+            sizes: ["Kecil", "Sedang"],
+            stock: 10
+        },
+        6: { 
+            name: "Bunga Matahari", 
+            price: 150000, 
+            originalPrice: null,
+            category: "potong",
+            image: "image/bunga-matahari (bloomify).jpg",
+            colors: ["Kuning"],
+            sizes: ["Tangkai Tunggal", "Setengah Lusin"],
+            stock: 25
+        }
+    };
+
+    // Data event/hari penting
+    const events = [
+        {
+            name: "Hari Kemerdekaan Indonesia",
+            date: "2023-08-17",
+            icon: "<i class='fas fa-flag'></i>",
+            message: "Hari Kemerdekaan Indonesia - Diskon 17% untuk semua produk!",
+            promo: "DISKON 17%"
+        }
+    ];
+
+    // Inisialisasi keranjang dan wishlist
+    let cart = JSON.parse(localStorage.getItem('bloomifyCart')) || {};
+    let wishlist = JSON.parse(localStorage.getItem('bloomifyWishlist')) || {};
+
+    // Testimonial Slider
+    const testimonialTrack = document.getElementById('testimonialTrack');
+    const testimonialDots = document.querySelectorAll('.testimonial-dot');
+    let currentSlide = 0;
+
+    function showSlide(slideIndex) {
+        testimonialTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+        
+        // Update active dot
+        testimonialDots.forEach(dot => dot.classList.remove('active'));
+        testimonialDots[slideIndex].classList.add('active');
+        
+        currentSlide = slideIndex;
+    }
+
+    // Fungsi untuk update counter di navbar
+    function updateNavCounters() {
+        const cartCount = Object.keys(cart).length;
+        const wishlistCount = Object.keys(wishlist).length;
+        
+        document.querySelector('.cart-counter').textContent = cartCount;
+        document.querySelector('.wishlist-counter').textContent = wishlistCount;
+    }
+
+    // Fungsi untuk menampilkan notifikasi
+    function showNotification(message) {
+        // Buat elemen notifikasi
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--pink-deep);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1002;
+            font-weight: 500;
+            transform: translateX(100%) scale(0.9);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            opacity: 0;
+        `;
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        // Animasi masuk
+        setTimeout(() => {
+            notification.style.transform = 'translateX(0) scale(1)';
+            notification.style.opacity = '1';
+        }, 100);
+        
+        // Animasi keluar setelah 3 detik
+        setTimeout(() => {
+            notification.style.transform = 'translateX(100%) scale(0.9)';
+            notification.style.opacity = '0';
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 500);
+        }, 3000);
+    }
+
+    // Fungsi untuk menampilkan event banner
+    function showEventBanner() {
+        const today = new Date().toISOString().split('T')[0];
+        const event = events.find(e => e.date === today);
+        
+        if (event) {
+            const banner = document.getElementById('eventBanner');
+            banner.querySelector('.event-banner-icon').innerHTML = event.icon;
+            banner.querySelector('.event-banner-text').textContent = event.message;
+            banner.querySelector('.event-banner-promo').textContent = event.promo;
+            banner.style.display = 'block';
+        }
+    }
+
+    // FUNGSI BARU: Menampilkan halaman kategori berdasarkan kode kategori
+    function showCategoryPage(categoryCode) {
+        closeAllPages();
+        
+        switch(categoryCode) {
+            case 'buket':
+                document.getElementById('categoryBuketPage').style.display = 'block';
+                renderCategoryProducts(categoryCode, 'buketProductsGrid');
+                break;
+            case 'potong':
+                document.getElementById('categoryPotongPage').style.display = 'block';
+                renderCategoryProducts(categoryCode, 'potongProductsGrid');
+                break;
+            case 'rangkaian':
+                document.getElementById('categoryRangkaianPage').style.display = 'block';
+                renderCategoryProducts(categoryCode, 'rangkaianProductsGrid');
+                break;
+            case 'hias':
+                document.getElementById('categoryHiasPage').style.display = 'block';
+                renderCategoryProducts(categoryCode, 'hiasProductsGrid');
+                break;
+        }
+    }
+
+    // FUNGSI BARU: Merender produk berdasarkan kategori
+    function renderCategoryProducts(categoryCode, gridId) {
+        const productsGrid = document.getElementById(gridId);
+        productsGrid.innerHTML = '';
+        
+        // Filter produk berdasarkan kategori
+        const categoryProducts = Object.keys(products)
+            .filter(key => products[key].category === categoryCode)
+            .map(key => ({ ...products[key], id: key }));
+        
+        categoryProducts.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card';
+            productCard.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">${getCategoryName(product.category)}</div>
+                    <h3 class="product-name">${product.name}</h3>
+                    <div class="product-price">
+                        <span class="current-price">Rp ${product.price.toLocaleString()}</span>
+                        ${product.originalPrice ? `<span class="original-price">Rp ${product.originalPrice.toLocaleString()}</span>` : ''}
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-add-to-cart" data-product-id="${product.id}">Tambah ke Keranjang</button>
+                        <button class="btn btn-buy-now" data-product-id="${product.id}">Beli Sekarang</button>
+                        <button class="wishlist-btn ${wishlist[product.id] ? 'active' : ''}" data-product-id="${product.id}">${wishlist[product.id] ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>'}</button>
+                    </div>
+                </div>
+            `;
+            productsGrid.appendChild(productCard);
+        });
+        
+        // Update jumlah produk
+        const countElementId = gridId.replace('ProductsGrid', 'ProductsCount');
+        document.getElementById(countElementId).textContent = `Menampilkan ${categoryProducts.length} produk`;
+    }
+
+    // FUNGSI BARU: Scroll ke bagian hero (beranda) dengan efek smooth
+    function scrollToHome() {
+        // Tutup semua halaman jika terbuka
+        closeAllPages();
+        
+        // Tutup mobile menu jika terbuka
+        document.getElementById('mainNav').classList.remove('active');
+        
+        // Dapatkan elemen hero
+        const heroSection = document.getElementById('heroSection');
+        if (heroSection) {
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const elementPosition = heroSection.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = elementPosition - headerHeight;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    // FUNGSI BARU: Scroll ke bagian kategori di halaman home
+    function scrollToCategories() {
+        const categoriesSection = document.getElementById('categoriesSection');
+        if (categoriesSection) {
+            // Tutup semua halaman jika terbuka
+            closeAllPages();
+            
+            // Tutup mobile menu jika terbuka
+            document.getElementById('mainNav').classList.remove('active');
+            
+            // Scroll ke bagian kategori dengan offset untuk header
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const elementPosition = categoriesSection.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = elementPosition - headerHeight;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    // FUNGSI BARU: Menutup semua halaman
+    function closeAllPages() {
+        document.querySelectorAll('.page').forEach(page => {
+            page.style.display = 'none';
+        });
+    }
+
+    // Fungsi untuk mendapatkan nama kategori dari kode
+    function getCategoryName(categoryCode) {
+        const categoryNames = {
+            'buket': 'Buket Bunga',
+            'potong': 'Bunga Potong',
+            'rangkaian': 'Rangkaian Bunga',
+            'hias': 'Tanaman Hias'
+        };
+        return categoryNames[categoryCode] || 'Kategori';
+    }
+
+    // FUNGSI PENCARIAN BARU: Menggunakan overlay
+    function showSearchOverlay() {
+        document.getElementById('searchOverlay').classList.add('active');
+        document.getElementById('searchModalInput').focus();
+    }
+
+    function closeSearchOverlay() {
+        document.getElementById('searchOverlay').classList.remove('active');
+        document.getElementById('searchModalInput').value = '';
+        document.getElementById('searchModalResults').innerHTML = `
+            <div class="search-modal-empty">
+                <i class="fas fa-search"></i>
+                <p>Ketik di atas untuk mencari produk</p>
+            </div>
+        `;
+    }
+
+    function performSearch(query) {
+        if (!query || query.trim() === '') {
+            return [];
+        }
+        
+        const searchTerm = query.toLowerCase().trim();
+        
+        const results = Object.keys(products)
+            .filter(key => {
+                const product = products[key];
+                const productName = product.name.toLowerCase();
+                const productCategory = product.category ? product.category.toLowerCase() : '';
+                
+                return productName.includes(searchTerm) || 
+                    productCategory.includes(searchTerm);
+            })
+            .map(key => ({ ...products[key], id: key }));
+        
+        return results;
+    }
+
+    function displaySearchResultsInOverlay(results) {
+        const searchResults = document.getElementById('searchModalResults');
+        searchResults.innerHTML = '';
+        
+        if (results.length === 0) {
+            searchResults.innerHTML = `
+                <div class="search-modal-empty">
+                    <i class="fas fa-search"></i>
+                    <p>Tidak ada produk yang ditemukan</p>
+                </div>
+            `;
+        } else {
+            results.slice(0, 8).forEach(product => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'search-modal-result-item';
+                resultItem.innerHTML = `
+                    <div class="search-modal-result-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="search-modal-result-info">
+                        <div class="search-modal-result-name">${product.name}</div>
+                        <div class="search-modal-result-price">Rp ${product.price.toLocaleString()}</div>
+                        <div class="search-modal-result-category">${getCategoryName(product.category)}</div>
+                    </div>
+                `;
+                resultItem.addEventListener('click', () => {
+                    // Untuk pencarian, kita akan menambahkan produk ke keranjang
+                    const cartId = `${product.id}-Default-Standard`;
+                    
+                    if (!cart[cartId]) {
+                        cart[cartId] = {
+                            ...product,
+                            quantity: 1,
+                            selectedColor: 'Default',
+                            selectedSize: 'Standard',
+                            cartId: cartId
+                        };
+                        
+                        // Simpan ke localStorage
+                        localStorage.setItem('bloomifyCart', JSON.stringify(cart));
+                        
+                        // Update counter
+                        updateNavCounters();
+                        
+                        // Tampilkan notifikasi
+                        showNotification('Produk berhasil ditambahkan ke keranjang!');
+                    }
+                    
+                    closeSearchOverlay();
+                });
+                searchResults.appendChild(resultItem);
+            });
+        }
+    }
+
+    // FUNGSI UNTUK TOMBOL BELI SEKARANG
+    function handleBuyNow(productId) {
+        const product = products[productId];
+        if (!product) return;
+        
+        // Tentukan opsi default
+        const selectedColor = product.colors[0];
+        const selectedSize = product.sizes[0];
+        const quantity = 1;
+        
+        const cartId = `${productId}-${selectedColor}-${selectedSize}`;
+        
+        // Tambahkan produk ke keranjang
+        if (!cart[cartId]) {
+            cart[cartId] = {
+                ...product,
+                quantity: quantity,
+                selectedColor: selectedColor,
+                selectedSize: selectedSize,
+                cartId: cartId
+            };
+        } else {
+            cart[cartId].quantity += quantity;
+        }
+        
+        // Simpan ke localStorage
+        localStorage.setItem('bloomifyCart', JSON.stringify(cart));
+        
+        // Update counter
+        updateNavCounters();
+        
+        // Tampilkan notifikasi
+        showNotification('Produk berhasil ditambahkan ke keranjang!');
+    }
+
+    // Fungsi untuk menambah/ menghapus item dari wishlist
+    function toggleWishlist(productId) {
+        const product = products[productId];
+        
+        if (wishlist[productId]) {
+            delete wishlist[productId];
+            document.querySelectorAll(`.wishlist-btn[data-product-id="${productId}"]`).forEach(btn => {
+                btn.innerHTML = '<i class="far fa-heart"></i>';
+                btn.classList.remove('active');
+            });
+            // Tampilkan notifikasi menghapus dari wishlist
+            showNotification(`${product.name} telah dihapus dari wishlist Anda`);
+        } else {
+            wishlist[productId] = products[productId];
+            document.querySelectorAll(`.wishlist-btn[data-product-id="${productId}"]`).forEach(btn => {
+                btn.innerHTML = '<i class="fas fa-heart"></i>';
+                btn.classList.add('active');
+            });
+            // Tampilkan notifikasi menambah ke wishlist
+            showNotification(`${product.name} telah ditambahkan ke wishlist Anda`);
+        }
+        
+        // Simpan ke localStorage
+        localStorage.setItem('bloomifyWishlist', JSON.stringify(wishlist));
+        
+        // Update counter
+        updateNavCounters();
+    }
+
+    // Fungsi untuk menambah item ke keranjang
+    function addToCart(productId) {
+        const product = products[productId];
+        if (!product) return;
+        
+        const selectedColor = product.colors[0];
+        const selectedSize = product.sizes[0];
+        const quantity = 1;
+        
+        const cartId = `${productId}-${selectedColor}-${selectedSize}`;
+        
+        if (!cart[cartId]) {
+            cart[cartId] = {
+                ...product,
+                quantity: quantity,
+                selectedColor: selectedColor,
+                selectedSize: selectedSize,
+                cartId: cartId
+            };
+            
+            // Simpan ke localStorage
+            localStorage.setItem('bloomifyCart', JSON.stringify(cart));
+            
+            // Update counter
+            updateNavCounters();
+            
+            // Tampilkan notifikasi
+            showNotification('Produk berhasil ditambahkan ke keranjang!');
+        } else {
+            cart[cartId].quantity += quantity;
+            localStorage.setItem('bloomifyCart', JSON.stringify(cart));
+            showNotification('Jumlah produk di keranjang telah diperbarui!');
+        }
+    }
+
+    // ================================================
+    // FUNGSI MASKOT YANG DIPERBAIKI
+    // ================================================
+    function initMascot() {
+        const mascot = document.getElementById('bloomifyMascot');
+        
+        // Pastikan maskot ada
+        if (!mascot) {
+            console.error('Maskot tidak ditemukan!');
+            return;
+        }
+        
+        console.log('Inisialisasi maskot...');
+        
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let startX = 0;
+        let startY = 0;
+        
+        // Load posisi yang disimpan
+        function loadPosition() {
+            const savedPos = localStorage.getItem('mascotPosition');
+            if (savedPos) {
+                const pos = JSON.parse(savedPos);
+                mascot.style.left = pos.x + 'px';
+                mascot.style.top = pos.y + 'px';
+            }
+        }
+        
+        // Save posisi ke localStorage
+        function savePosition(x, y) {
+            localStorage.setItem('mascotPosition', JSON.stringify({x, y}));
+        }
+        
+        // Fungsi untuk handle klik maskot (bukan drag)
+        function handleMascotClick() {
+            console.log('Maskot diklik!');
+            
+            // Tampilkan notifikasi
+            showNotification('🎫 Membuka halaman voucher...');
+            
+            // Redirect ke halaman voucher setelah 1 detik (untuk efek visual)
+            setTimeout(() => {
+                window.location.href = 'voucher.html';
+            }, 1000);
+        }
+        
+        // Event untuk memulai drag
+        function startDrag(e) {
+            e.preventDefault();
+            isDragging = true;
+            
+            // Dapatkan posisi awal
+            if (e.type === 'mousedown') {
+                dragStartX = e.clientX;
+                dragStartY = e.clientY;
+            } else if (e.type === 'touchstart') {
+                dragStartX = e.touches[0].clientX;
+                dragStartY = e.touches[0].clientY;
+            }
+            
+            // Simpan posisi awal maskot
+            const rect = mascot.getBoundingClientRect();
+            startX = rect.left;
+            startY = rect.top;
+            
+            mascot.classList.add('dragging');
+        }
+        
+        // Event untuk menggerakkan maskot
+        function doDrag(e) {
+            if (!isDragging) return;
+            
+            e.preventDefault();
+            
+            let currentX, currentY;
+            
+            if (e.type === 'mousemove') {
+                currentX = e.clientX;
+                currentY = e.clientY;
+            } else if (e.type === 'touchmove') {
+                currentX = e.touches[0].clientX;
+                currentY = e.touches[0].clientY;
+            }
+            
+            // Hitung pergerakan
+            const deltaX = currentX - dragStartX;
+            const deltaY = currentY - dragStartY;
+            
+            // Posisi baru
+            const newX = startX + deltaX;
+            const newY = startY + deltaY;
+            
+            // Batasi agar maskot tidak keluar dari viewport
+            const maxX = window.innerWidth - mascot.offsetWidth;
+            const maxY = window.innerHeight - mascot.offsetHeight;
+            
+            const finalX = Math.max(0, Math.min(newX, maxX));
+            const finalY = Math.max(0, Math.min(newY, maxY));
+            
+            // Terapkan posisi baru
+            mascot.style.left = finalX + 'px';
+            mascot.style.top = finalY + 'px';
+        }
+        
+        // Event untuk mengakhiri drag
+        function endDrag(e) {
+            if (!isDragging) return;
+            
+            isDragging = false;
+            mascot.classList.remove('dragging');
+            
+            // Simpan posisi terakhir
+            const rect = mascot.getBoundingClientRect();
+            savePosition(rect.left, rect.top);
+            
+            // Cek apakah ini klik (bukan drag panjang)
+            let endX, endY;
+            
+            if (e.type === 'mouseup') {
+                endX = e.clientX;
+                endY = e.clientY;
+            } else if (e.type === 'touchend') {
+                endX = e.changedTouches[0].clientX;
+                endY = e.changedTouches[0].clientY;
+            }
+            
+            const dragDistance = Math.sqrt(
+                Math.pow(endX - dragStartX, 2) + 
+                Math.pow(endY - dragStartY, 2)
+            );
+            
+            // Jika jarak drag kurang dari 5px, anggap sebagai klik
+            if (dragDistance < 5) {
+                handleMascotClick();
+            }
+        }
+        
+        // Load posisi awal
+        loadPosition();
+        
+        // Tambahkan event listeners untuk mouse
+        mascot.addEventListener('mousedown', startDrag);
+        document.addEventListener('mousemove', doDrag);
+        document.addEventListener('mouseup', endDrag);
+        
+        // Tambahkan event listeners untuk touch (mobile)
+        mascot.addEventListener('touchstart', startDrag, {passive: false});
+        document.addEventListener('touchmove', doDrag, {passive: false});
+        document.addEventListener('touchend', endDrag);
+        
+        // Tambahkan event click langsung sebagai fallback
+        mascot.addEventListener('click', function(e) {
+            // Cegah event click terpanggil saat drag
+            if (!isDragging) {
+                handleMascotClick();
+            }
+        });
+        
+        console.log('Maskot siap digunakan!');
+    }
+
+    // ================================================
+    // INISIALISASI UTAMA
+    // ================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM dimuat, inisialisasi dimulai...');
+        
+        // Inisialisasi counter dan status wishlist
+        updateNavCounters();
+        showEventBanner();
+        
+        // Inisialisasi maskot - PASTIKAN INI DIPANGGIL
+        initMascot();
+        console.log('initMascot() dipanggil');
+        
+        // Set status tombol wishlist
+        Object.keys(wishlist).forEach(productId => {
+            document.querySelectorAll(`.wishlist-btn[data-product-id="${productId}"]`).forEach(btn => {
+                btn.innerHTML = '<i class="fas fa-heart"></i>';
+                btn.classList.add('active');
+            });
+        });
+        
+        // Testimonial slider
+        testimonialDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const slideIndex = parseInt(this.getAttribute('data-slide'));
+                showSlide(slideIndex);
+            });
+        });
+
+        // Auto slide testimonial
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % testimonialDots.length;
+            showSlide(currentSlide);
+        }, 5000);
+        
+        // Event listener untuk overlay pencarian
+        document.getElementById('search-nav').addEventListener('click', function(e) {
+            e.preventDefault();
+            showSearchOverlay();
+        });
+
+        // Event listener untuk tombol wishlist di navbar
+        const wishlistNav = document.getElementById('wishlist-nav');
+        if (wishlistNav) {
+            wishlistNav.addEventListener('click', function(e) {
+                e.preventDefault();
+                const wishlistCount = Object.keys(wishlist).length;
+                if (wishlistCount > 0) {
+                    showNotification(`❤️ Anda memiliki ${wishlistCount} produk di wishlist`);
+                } else {
+                    showNotification('Wishlist masih kosong. Klik ❤️ pada produk untuk menambahkan!');
+                }
+            });
+        }
+
+        // Event listener untuk tombol cart di navbar
+        const cartNav = document.getElementById('cart-nav');
+        if (cartNav) {
+            cartNav.addEventListener('click', function(e) {
+                e.preventDefault();
+                const cartCount = Object.keys(cart).length;
+                if (cartCount > 0) {
+                    showNotification(`🛒 Anda memiliki ${cartCount} item di keranjang`);
+                } else {
+                    showNotification('Keranjang masih kosong. Yuk belanja sekarang!');
+                }
+            });
+        }
+
+        // Event listener untuk tombol profile di navbar
+        const profileNav = document.getElementById('profile-nav');
+        if (profileNav) {
+            profileNav.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('👤 Fitur profil akan segera tersedia');
+            });
+        }
+        
+        document.getElementById('closeSearchModal').addEventListener('click', function() {
+            closeSearchOverlay();
+        });
+        
+        // Tutup overlay pencarian saat klik di luar modal
+        document.getElementById('searchOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSearchOverlay();
+            }
+        });
+        
+        // Tutup overlay pencarian dengan tombol ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('searchOverlay').classList.contains('active')) {
+                closeSearchOverlay();
+            }
+        });
+        
+        // Event listener untuk input pencarian di overlay
+        document.getElementById('searchModalInput').addEventListener('input', function() {
+            const query = this.value;
+            if (query.length > 2) {
+                const results = performSearch(query);
+                displaySearchResultsInOverlay(results);
+            } else {
+                document.getElementById('searchModalResults').innerHTML = `
+                    <div class="search-modal-empty">
+                        <i class="fas fa-search"></i>
+                        <p>Ketik di atas untuk mencari produk</p>
+                    </div>
+                `;
+            }
+        });
+
+        // Event listener untuk tombol tambah ke keranjang
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-add-to-cart')) {
+                e.preventDefault();
+                const productId = e.target.getAttribute('data-product-id');
+                addToCart(productId);
+            }
+        });
+
+        // Event listener untuk tombol beli sekarang
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-buy-now')) {
+                e.preventDefault();
+                const productId = e.target.getAttribute('data-product-id');
+                handleBuyNow(productId);
+            }
+        });
+
+        // Event listener untuk tombol wishlist
+        document.querySelectorAll('.wishlist-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productId = this.getAttribute('data-product-id');
+                toggleWishlist(productId);
+            });
+        });
+
+        // Event listener untuk navigasi beranda
+        document.querySelectorAll('.nav-home').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                scrollToHome();
+            });
+        });
+
+        // Event listener untuk navigasi kategori di navbar
+        document.querySelectorAll('.nav-categories').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                scrollToCategories();
+            });
+        });
+
+        // Event listener untuk navigasi kategori di footer
+        document.querySelectorAll('.nav-category').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = link.getAttribute('data-category');
+                showCategoryPage(category);
+            });
+        });
+
+        // Event listener untuk kartu kategori di halaman utama
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                showCategoryPage(category);
+            });
+        });
+
+        // Event listener untuk tombol tutup halaman kategori
+        document.getElementById('closeCategoryBuket').addEventListener('click', function() {
+            document.getElementById('categoryBuketPage').style.display = 'none';
+        });
+
+        document.getElementById('closeCategoryPotong').addEventListener('click', function() {
+            document.getElementById('categoryPotongPage').style.display = 'none';
+        });
+
+        document.getElementById('closeCategoryRangkaian').addEventListener('click', function() {
+            document.getElementById('categoryRangkaianPage').style.display = 'none';
+        });
+
+        document.getElementById('closeCategoryHias').addEventListener('click', function() {
+            document.getElementById('categoryHiasPage').style.display = 'none';
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('mainNav');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            
+            if (nav.classList.contains('active') && 
+                !nav.contains(e.target) && 
+                !menuBtn.contains(e.target)) {
+                nav.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mainNav').classList.remove('active');
+            });
+        });
+        
+        console.log('Semua inisialisasi selesai');
+    });
+
+    // Panggil juga saat halaman selesai dimuat sepenuhnya
+    window.addEventListener('load', function() {
+        console.log('Halaman selesai dimuat');
+        
+        // Pastikan maskot terlihat
+        const mascot = document.getElementById('bloomifyMascot');
+        if (mascot) {
+            mascot.style.display = 'block';
+            mascot.style.opacity = '1';
+            mascot.style.visibility = 'visible';
+            console.log('Maskot dipastikan terlihat');
+        }
+    });
+</script>
+</body>
+</html>

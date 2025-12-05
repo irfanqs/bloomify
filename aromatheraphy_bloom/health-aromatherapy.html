@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk untuk Aromaterapi - Bloomify</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* VARIABLES */
+        :root {
+            --pink-light: #FADDE1;
+            --pink-medium: #FFCAD4;
+            --pink-medium-dark: #FFC4D6;
+            --pink-dark: #FF97B7;
+            --pink-darker: #FF7AA2;
+            --pink-deep: #E05780;
+            --white: #FFFFFF;
+        }
+
+        /* MENGAPLIKASIKAN FONT POPPINS KE SELURUH WEBSITE */
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--white);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--pink-darker);
+            color: var(--white);
+            border: 2px solid var(--pink-darker);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--pink-deep);
+            border-color: var(--pink-deep);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(224, 87, 128, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--pink-darker);
+            border: 2px solid var(--pink-darker);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--pink-darker);
+            color: var(--white);
+        }
+
+        /* TOMBOL KEMBALI */
+        .btn-back {
+            background-color: var(--pink-light);
+            color: var(--pink-deep);
+            border: 2px solid var(--pink-medium);
+            margin: 20px 0 0 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 25px;
+        }
+
+        .btn-back:hover {
+            background-color: var(--pink-medium);
+            color: var(--pink-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 122, 162, 0.25);
+        }
+
+        section {
+            padding: 20px 0 40px 0;
+            scroll-margin-top: 80px;
+        }
+
+        /* HALAMAN PRODUK KESEHATAN */
+        .products-page .container {
+            max-width: 1200px;
+        }
+
+        .category-header {
+            margin-bottom: 40px;
+            text-align: center;
+            padding: 30px 25px;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-medium) 100%);
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(255, 122, 162, 0.15);
+        }
+
+        .category-header h2 {
+            font-size: 2.5rem;
+            color: var(--pink-deep);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .category-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .products-filter {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 0 10px;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-options select {
+            padding: 10px 16px;
+            border: 2px solid var(--pink-light);
+            border-radius: 12px;
+            background-color: white;
+            font-size: 0.95rem;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 200px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-options select:focus {
+            border-color: var(--pink-darker);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 122, 162, 0.1);
+        }
+
+        .products-count {
+            color: #777;
+            font-size: 0.95rem;
+            font-weight: 500;
+            background-color: var(--pink-light);
+            padding: 6px 14px;
+            border-radius: 12px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 10px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid rgba(255, 122, 162, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: rgba(255, 122, 162, 0.2);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background-color: #f8f8f8;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            color: var(--pink-darker);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background-color: rgba(255, 122, 162, 0.1);
+            padding: 4px 10px;
+            border-radius: 15px;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--pink-deep);
+            margin-right: 10px;
+        }
+
+        .product-benefits {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .benefit-tag {
+            display: inline-block;
+            background: var(--pink-light);
+            color: var(--pink-deep);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 122, 162, 0.2);
+        }
+
+        .benefit-tag:hover {
+            background: var(--pink-medium);
+            transform: translateY(-2px);
+        }
+
+        /* PERUBAHAN UTAMA: Tombol tambah ke keranjang yang lebih proporsional */
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn-add-to-cart {
+            flex: 1;
+            background-color: var(--pink-darker);
+            color: white;
+            border: 2px solid var(--pink-darker);
+            padding: 10px 16px; /* DIPERKECIL dari 14px 24px */
+            font-size: 0.9rem; /* DIPERKECIL dari 1rem */
+            font-weight: 600;
+            width: 100%;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-add-to-cart:hover {
+            background-color: var(--pink-deep);
+            border-color: var(--pink-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(224, 87, 128, 0.3);
+        }
+
+        /* TOMBOL WISHLIST */
+        .wishlist-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 50%;
+            width: 42px; /* DIPERKECIL dari 48px */
+            height: 42px; /* DIPERKECIL dari 48px */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem; /* DIPERKECIL dari 1.2rem */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ddd;
+            flex-shrink: 0;
+        }
+
+        .wishlist-btn:hover {
+            background: white;
+            border-color: var(--pink-darker);
+            color: var(--pink-darker);
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 122, 162, 0.2);
+        }
+
+        .wishlist-btn.active {
+            color: var(--pink-deep);
+            border-color: var(--pink-deep);
+            background: white;
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 768px) {
+            .products-filter {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-options {
+                width: 100%;
+            }
+
+            .filter-options select {
+                width: 100%;
+                min-width: unset;
+            }
+            
+            .product-actions {
+                flex-wrap: wrap;
+            }
+            
+            .btn-add-to-cart {
+                flex: 1 1 100%;
+                min-width: 100%;
+                margin-bottom: 8px;
+                padding: 10px 16px; /* DIPERKECIL untuk mobile */
+            }
+            
+            .wishlist-btn {
+                margin-left: 0;
+                align-self: center;
+                width: 44px; /* DIPERKECIL untuk mobile */
+                height: 44px; /* DIPERKECIL untuk mobile */
+            }
+            
+            .btn-back {
+                margin: 15px 0 0 15px;
+                font-size: 0.85rem;
+                padding: 7px 14px;
+                border-radius: 25px;
+            }
+            
+            .category-header {
+                padding: 25px 20px;
+                border-radius: 18px;
+            }
+            
+            .category-header h2 {
+                font-size: 2rem;
+            }
+            
+            .category-header p {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+            
+            .product-card {
+                border-radius: 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .product-actions {
+                flex-direction: row; /* Tetap row untuk mobile */
+                gap: 10px;
+            }
+            
+            .btn-add-to-cart {
+                order: 1;
+                width: 100%;
+                padding: 10px 16px;
+                border-radius: 25px;
+                flex: 1; /* Biar seimbang dengan wishlist */
+            }
+            
+            .wishlist-btn {
+                order: 2;
+                width: 44px;
+                height: 44px;
+                align-self: center;
+                flex-shrink: 0;
+            }
+            
+            .category-header {
+                padding: 20px 15px;
+                border-radius: 16px;
+            }
+            
+            .category-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .product-card {
+                border-radius: 16px;
+            }
+            
+            .benefit-tag {
+                padding: 4px 10px;
+                border-radius: 12px;
+            }
+            
+            .product-actions {
+                flex-wrap: nowrap; /* Pastikan sejajar */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOMBOL KEMBALI -->
+    <button class="btn btn-back" id="backButton">
+        <i class="fas fa-arrow-left"></i> Kembali
+    </button>
+
+    <!-- HALAMAN PRODUK AROMATERAPI -->
+    <section class="products-page">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-spa"></i> Produk untuk Aromaterapi</h2>
+                <p>Jelajahi bunga-bunga dengan aroma terapi yang dapat membantu relaksasi, meningkatkan kualitas tidur, dan menenangkan pikiran.</p>
+            </div>
+            
+            <div class="products-filter">
+                <div class="filter-options">
+                    <select id="sortByAromatherapy">
+                        <option value="name">Urutkan: Nama A-Z</option>
+                        <option value="price-low">Urutkan: Harga Terendah</option>
+                        <option value="price-high">Urutkan: Harga Tertinggi</option>
+                    </select>
+                </div>
+                <div class="products-count" id="productsCountAromatherapy">Menampilkan 5 produk</div>
+            </div>
+            
+            <div class="products-grid" id="aromatherapyProductsGrid">
+                <!-- Produk akan dimuat di sini oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Data produk aromaterapi
+        const healthProducts = {
+            // Produk Aromaterapi
+            "aroma-lavender": { 
+                name: "Lavender Essential", 
+                price: 95000, 
+                category: "Aromaterapi",
+                image: "https://images.unsplash.com/photo-1563305929-9a0422a3a8f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Minyak esensial lavender murni untuk aromaterapi dan relaksasi.",
+                benefits: ["Relaksasi mendalam", "Meningkatkan kualitas tidur", "Meredakan sakit kepala"]
+            },
+            "aroma-chamomile": { 
+                name: "Chamomile Oil", 
+                price: 110000, 
+                category: "Aromaterapi",
+                image: "https://images.unsplash.com/photo-1596207891244-f6a5cbaa7055?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Minyak chamomile untuk menenangkan pikiran dan mengurangi ketegangan.",
+                benefits: ["Menurunkan ketegangan", "Meredakan kecemasan", "Menenangkan sistem saraf"]
+            },
+            "aroma-jasmine": { 
+                name: "Jasmine Essence", 
+                price: 135000, 
+                category: "Aromaterapi",
+                image: "https://images.unsplash.com/photo-1590079663983-9d7d4d0b64a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Ekstrak melati murni untuk meningkatkan mood dan energi positif.",
+                benefits: ["Meningkatkan energi positif", "Mengurangi depresi", "Meningkatkan kepercayaan diri"]
+            },
+            "aroma-rose": { 
+                name: "Rose Therapy", 
+                price: 125000, 
+                category: "Aromaterapi",
+                image: "https://images.unsplash.com/photo-1567177662142-20646f9d0dcf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Terapi bunga mawar untuk menciptakan suasana romantis dan menenangkan.",
+                benefits: ["Menciptakan suasana romantis", "Meredakan stres emosional", "Meningkatkan perasaan bahagia"]
+            },
+            "aroma-eucalyptus": { 
+                name: "Eucalyptus Fresh", 
+                price: 88000, 
+                category: "Aromaterapi",
+                image: "https://images.unsplash.com/photo-1620469724456-7cc0ce6996cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Aroma eucalyptus yang menyegarkan untuk membersihkan udara dan pernapasan.",
+                benefits: ["Membersihkan udara", "Meningkatkan pernapasan", "Menyegarkan ruangan"]
+            }
+        };
+
+        // Inisialisasi keranjang dan wishlist
+        let cart = JSON.parse(localStorage.getItem('bloomifyCart')) || {};
+        let wishlist = JSON.parse(localStorage.getItem('bloomifyWishlist')) || {};
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message) {
+            // Hapus notifikasi yang sudah ada
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                background: var(--pink-deep);
+                color: white;
+                padding: 12px 18px;
+                border-radius: 12px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+                z-index: 1002;
+                font-weight: 500;
+                transform: translateX(100%) scale(0.9);
+                transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+                opacity: 0;
+                max-width: 300px;
+                word-wrap: break-word;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0) scale(1)';
+                notification.style.opacity = '1';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%) scale(0.9)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 500);
+            }, 3000);
+        }
+
+        // Fungsi untuk menambah/ menghapus item dari wishlist
+        function toggleWishlist(productId) {
+            const product = healthProducts[productId];
+            
+            if (!product) {
+                showNotification('Produk tidak ditemukan!');
+                return;
+            }
+            
+            if (wishlist[productId]) {
+                delete wishlist[productId];
+                document.querySelectorAll(`.wishlist-btn[data-product-id="${productId}"]`).forEach(btn => {
+                    btn.innerHTML = '<i class="far fa-heart"></i>';
+                    btn.classList.remove('active');
+                });
+                showNotification(`${product.name} dihapus dari wishlist`);
+            } else {
+                wishlist[productId] = healthProducts[productId];
+                document.querySelectorAll(`.wishlist-btn[data-product-id="${productId}"]`).forEach(btn => {
+                    btn.innerHTML = '<i class="fas fa-heart"></i>';
+                    btn.classList.add('active');
+                });
+                showNotification(`${product.name} ditambahkan ke wishlist`);
+            }
+            
+            localStorage.setItem('bloomifyWishlist', JSON.stringify(wishlist));
+        }
+
+        // Fungsi untuk menambahkan produk ke keranjang
+        function addToCart(productId) {
+            const product = healthProducts[productId];
+            
+            if (!product) {
+                showNotification('Produk tidak ditemukan!');
+                return;
+            }
+            
+            if (!cart[productId]) {
+                cart[productId] = {
+                    ...product,
+                    quantity: 1,
+                    selectedColor: 'Default',
+                    selectedSize: 'Standard',
+                    cartId: productId
+                };
+                
+                localStorage.setItem('bloomifyCart', JSON.stringify(cart));
+                showNotification(`${product.name} berhasil ditambahkan ke keranjang!`);
+            } else {
+                cart[productId].quantity += 1;
+                localStorage.setItem('bloomifyCart', JSON.stringify(cart));
+                showNotification(`Jumlah ${product.name} diperbarui di keranjang!`);
+            }
+        }
+
+        // Fungsi untuk merender produk aromaterapi
+        function renderHealthProducts() {
+            const productsGrid = document.getElementById('aromatherapyProductsGrid');
+            
+            if (!productsGrid) {
+                console.error('Element dengan ID aromatherapyProductsGrid tidak ditemukan!');
+                return;
+            }
+            
+            productsGrid.innerHTML = '';
+            
+            // Filter produk berdasarkan kategori aromaterapi
+            const categoryProducts = Object.keys(healthProducts)
+                .filter(key => healthProducts[key].category === "Aromaterapi")
+                .map(key => ({ ...healthProducts[key], id: key }));
+            
+            // Get sort value
+            const sortByElement = document.getElementById('sortByAromatherapy');
+            let sortBy = sortByElement ? sortByElement.value : 'name';
+            
+            // Sort products based on selected option
+            if (sortBy === 'price-low') {
+                categoryProducts.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-high') {
+                categoryProducts.sort((a, b) => b.price - a.price);
+            } else {
+                // Default sort by name A-Z
+                categoryProducts.sort((a, b) => a.name.localeCompare(b.name));
+            }
+            
+            categoryProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">
+                            <span class="current-price">Rp ${product.price.toLocaleString()}</span>
+                        </div>
+                        <div class="product-benefits">
+                            ${product.benefits.map(benefit => `<span class="benefit-tag">${benefit}</span>`).join('')}
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-add-to-cart" data-product-id="${product.id}">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Keranjang
+                            </button>
+                            <button class="wishlist-btn ${wishlist[product.id] ? 'active' : ''}" data-product-id="${product.id}">
+                                ${wishlist[product.id] ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Update jumlah produk
+            const productsCountElement = document.getElementById('productsCountAromatherapy');
+            if (productsCountElement) {
+                productsCountElement.textContent = `Menampilkan ${categoryProducts.length} produk`;
+            }
+        }
+
+        // Event listeners saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set status tombol wishlist
+            Object.keys(wishlist).forEach(productId => {
+                document.querySelectorAll(`.wishlist-btn[data-product-id="${productId}"]`).forEach(btn => {
+                    btn.innerHTML = '<i class="fas fa-heart"></i>';
+                    btn.classList.add('active');
+                });
+            });
+            
+            // Event listener untuk tombol back
+            const backButton = document.getElementById('backButton');
+            if (backButton) {
+                backButton.addEventListener('click', function() {
+                    // Tombol back kembali ke halaman sebelumnya
+                    window.history.back();
+                });
+            }
+            
+            // Event listener untuk tombol di produk
+            document.addEventListener('click', function(e) {
+                // Tombol tambah ke keranjang
+                if (e.target.classList.contains('btn-add-to-cart') || 
+                    e.target.parentElement.classList.contains('btn-add-to-cart')) {
+                    const button = e.target.classList.contains('btn-add-to-cart') ? 
+                        e.target : e.target.parentElement;
+                    const productId = button.getAttribute('data-product-id');
+                    if (productId) {
+                        addToCart(productId);
+                    }
+                }
+                
+                // Tombol wishlist
+                if (e.target.classList.contains('wishlist-btn') || 
+                    e.target.parentElement.classList.contains('wishlist-btn')) {
+                    const button = e.target.classList.contains('wishlist-btn') ? 
+                        e.target : e.target.parentElement;
+                    const productId = button.getAttribute('data-product-id');
+                    if (productId) {
+                        toggleWishlist(productId);
+                    }
+                }
+            });
+            
+            // Event listener untuk sorting
+            const sortByElement = document.getElementById('sortByAromatherapy');
+            if (sortByElement) {
+                sortByElement.addEventListener('change', function() {
+                    renderHealthProducts();
+                });
+            }
+            
+            // Render produk saat halaman dimuat
+            renderHealthProducts();
+        });
+
+        // Error handling untuk gambar
+        window.addEventListener('error', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.target.src = 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80';
+            }
+        }, true);
+    </script>
+</body>
+</html>

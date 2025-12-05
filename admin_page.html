@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="sidebar">
+      <div class="logo">
+        <span class="icon"><i class="fas fa-seedling"></i></span>
+        <span class="text">Blo<span class="highlight">mmi</span>fy</span>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-item active" data-page="dashboard">
+          <span class="icon"><i class="fas fa-home"></i></span>Dashboard
+        </li>
+        <li class="nav-item" data-page="orders">
+          <span class="icon"><i class="fas fa-shopping-cart"></i></span>Orders
+        </li>
+        <li class="nav-item" data-page="customers">
+          <span class="icon"><i class="fas fa-users"></i></span>Customers
+        </li>
+        <li class="nav-item" data-page="products">
+          <span class="icon"><i class="fas fa-box-open"></i></span>Products
+        </li>
+        <li class="nav-item" data-page="analytics">
+          <span class="icon"><i class="fas fa-chart-bar"></i></span>Analytics
+        </li>
+      </ul>
+      <div class="logout" id="logoutBtn">
+        <span class="icon"><i class="fas fa-sign-out-alt"></i></span>
+        <span class="logout-text">Logout</span>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <!-- Dashboard Page -->
+      <div id="dashboard" class="page-content active">
+        <header>
+          <h1>Dashboard</h1>
+        </header>
+
+        <section class="stats-cards">
+          <div class="card card-1">
+            <div class="progress-circle" data-progress="70"></div>
+            <div class="info">
+              <p class="title">Sales</p>
+              <p class="amount">Rp 25.970.000</p>
+              <span class="subtitle">Last 24 hours</span>
+            </div>
+            <span class="icon card-icon"><i class="fas fa-dollar-sign"></i></span>
+          </div>
+          <div class="card card-2">
+            <div class="progress-circle" data-progress="80"></div>
+            <div class="info">
+              <p class="title">Revenue</p>
+              <p class="amount">Rp 14.270.000</p>
+              <span class="subtitle">Last 24 hours</span>
+            </div>
+            <span class="icon card-icon"><i class="fas fa-money-bill-wave"></i></span>
+          </div>
+          <div class="card card-3">
+            <div class="progress-circle" data-progress="60"></div>
+            <div class="info">
+              <p class="title">Expenses</p>
+              <p class="amount">Rp 4.270.000</p>
+              <span class="subtitle">Last 24 hours</span>
+            </div>
+            <span class="icon card-icon"><i class="fas fa-file-invoice-dollar"></i></span>
+          </div>
+        </section>
+
+        <section class="bottom-sections">
+          <div class="recent-orders">
+            <h2>Recent Orders</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Tracking ID</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Buket Mawar Romantis</td>
+                  <td>BLM-001</td>
+                  <td>2 Maret 2023</td>
+                  <td><span class="status approved">Approved</span></td>
+                  <td><a href="#">Details</a></td>
+                </tr>
+                <tr>
+                  <td>Bunga Lili Elegan</td>
+                  <td>BLM-002</td>
+                  <td>2 Maret 2023</td>
+                  <td><span class="status pending">Pending</span></td>
+                  <td><a href="#">Details</a></td>
+                </tr>
+                <tr>
+                  <td>Buket Anggrek Bulan Pink</td>
+                  <td>BLM-003</td>
+                  <td>2 Maret 2023</td>
+                  <td><span class="status approved">Approved</span></td>
+                  <td><a href="#">Details</a></td>
+                </tr>
+                <tr>
+                  <td>Rangkaian Bunga Segar</td>
+                  <td>BLM-004</td>
+                  <td>2 Maret 2023</td>
+                  <td><span class="status delivered">Delivered</span></td>
+                  <td><a href="#">Details</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="side-panel">
+            <div class="updates">
+              <h3>Updates</h3>
+              <div class="update-item">
+                <img class="avatar" src="https://randomuser.me/api/portraits/men/11.jpg" alt="Andrew Thomas" />
+                <div class="update-text">
+                  <p><strong>Andrew Thomas</strong> has ordered Buket Mawar Romantis.</p>
+                  <small>25 seconds ago</small>
+                </div>
+              </div>
+              <div class="update-item">
+                <img class="avatar" src="https://randomuser.me/api/portraits/men/20.jpg" alt="James Bond" />
+                <div class="update-text">
+                  <p><strong>James Bond</strong> has received Bunga Lili Elegan.</p>
+                  <small>30 minutes ago</small>
+                </div>
+              </div>
+              <div class="update-item">
+                <img class="avatar" src="https://randomuser.me/api/portraits/women/29.jpg" alt="Iron Man" />
+                <div class="update-text">
+                  <p><strong>Emily Rose</strong> has ordered Buket Anggrek Bulan.</p>
+                  <small>2 hours ago</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="customer-review">
+              <h3>Customer Review</h3>
+              <div class="chart-controls">
+                <button><i class="fas fa-plus"></i></button>
+                <button><i class="fas fa-minus"></i></button>
+                <button><i class="fas fa-search"></i></button>
+                <button><i class="fas fa-print"></i></button>
+                <button><i class="fas fa-home"></i></button>
+                <button><i class="fas fa-bars"></i></button>
+              </div>
+              <canvas id="reviewChart"></canvas>
+            </div>
+          </aside>
+        </section>
+      </div>
+
+      <!-- Orders Page -->
+      <div id="orders" class="page-content">
+        <header>
+          <h1>Orders</h1>
+        </header>
+
+        <section class="orders-grid">
+          <div class="order-card">
+            <div class="order-header">
+              <span class="order-id">#ORD-001</span>
+              <span class="order-date">15 Maret 2023</span>
+            </div>
+            <div class="order-details">
+              <div class="order-customer">Sarah Johnson</div>
+              <div class="order-items">Buket Mawar Romantis</div>
+              <div class="order-total">Rp 250.000</div>
+            </div>
+            <div class="status delivered">Delivered</div>
+          </div>
+
+          <div class="order-card">
+            <div class="order-header">
+              <span class="order-id">#ORD-002</span>
+              <span class="order-date">14 Maret 2023</span>
+            </div>
+            <div class="order-details">
+              <div class="order-customer">Michael Brown</div>
+              <div class="order-items">Bunga Lili Elegan</div>
+              <div class="order-total">Rp 180.000</div>
+            </div>
+            <div class="status pending">Pending</div>
+          </div>
+
+          <div class="order-card">
+            <div class="order-header">
+              <span class="order-id">#ORD-003</span>
+              <span class="order-date">13 Maret 2023</span>
+            </div>
+            <div class="order-details">
+              <div class="order-customer">Emily Davis</div>
+              <div class="order-items">Buket Anggrek Bulan Pink</div>
+              <div class="order-total">Rp 320.000</div>
+            </div>
+            <div class="status approved">Approved</div>
+          </div>
+
+          <div class="order-card">
+            <div class="order-header">
+              <span class="order-id">#ORD-004</span>
+              <span class="order-date">12 Maret 2023</span>
+            </div>
+            <div class="order-details">
+              <div class="order-customer">Robert Wilson</div>
+              <div class="order-items">Rangkaian Bunga Segar</div>
+              <div class="order-total">Rp 420.000</div>
+            </div>
+            <div class="status delivered">Delivered</div>
+          </div>
+
+          <div class="order-card">
+            <div class="order-header">
+              <span class="order-id">#ORD-005</span>
+              <span class="order-date">11 Maret 2023</span>
+            </div>
+            <div class="order-details">
+              <div class="order-customer">Jennifer Lee</div>
+              <div class="order-items">Buket Bunga Cute Pink</div>
+              <div class="order-total">Rp 280.000</div>
+            </div>
+            <div class="status pending">Pending</div>
+          </div>
+
+          <div class="order-card">
+            <div class="order-header">
+              <span class="order-id">#ORD-006</span>
+              <span class="order-date">10 Maret 2023</span>
+            </div>
+            <div class="order-details">
+              <div class="order-customer">David Miller</div>
+              <div class="order-items">Bunga Matahari</div>
+              <div class="order-total">Rp 150.000</div>
+            </div>
+            <div class="status delivered">Delivered</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Customers Page -->
+      <div id="customers" class="page-content">
+        <header>
+          <h1>Customers</h1>
+        </header>
+
+        <section class="customers-grid">
+          <div class="customer-card">
+            <img class="customer-avatar" src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah Johnson" />
+            <div class="customer-name">Sarah Johnson</div>
+            <div class="customer-email">sarah.j@example.com</div>
+            <div class="customer-stats">
+              <div class="stat">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Orders</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">Rp 3.2M</div>
+                <div class="stat-label">Spent</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="customer-card">
+            <img class="customer-avatar" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Michael Brown" />
+            <div class="customer-name">Michael Brown</div>
+            <div class="customer-email">michael.b@example.com</div>
+            <div class="customer-stats">
+              <div class="stat">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Orders</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">Rp 1.8M</div>
+                <div class="stat-label">Spent</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="customer-card">
+            <img class="customer-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Emily Davis" />
+            <div class="customer-name">Emily Davis</div>
+            <div class="customer-email">emily.d@example.com</div>
+            <div class="customer-stats">
+              <div class="stat">
+                <div class="stat-value">15</div>
+                <div class="stat-label">Orders</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">Rp 4.5M</div>
+                <div class="stat-label">Spent</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="customer-card">
+            <img class="customer-avatar" src="https://randomuser.me/api/portraits/men/22.jpg" alt="Robert Wilson" />
+            <div class="customer-name">Robert Wilson</div>
+            <div class="customer-email">robert.w@example.com</div>
+            <div class="customer-stats">
+              <div class="stat">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Orders</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">Rp 1.2M</div>
+                <div class="stat-label">Spent</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="customer-card">
+            <img class="customer-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Jennifer Lee" />
+            <div class="customer-name">Jennifer Lee</div>
+            <div class="customer-email">jennifer.l@example.com</div>
+            <div class="customer-stats">
+              <div class="stat">
+                <div class="stat-value">10</div>
+                <div class="stat-label">Orders</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">Rp 2.8M</div>
+                <div class="stat-label">Spent</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="customer-card">
+            <img class="customer-avatar" src="https://randomuser.me/api/portraits/men/41.jpg" alt="David Miller" />
+            <div class="customer-name">David Miller</div>
+            <div class="customer-email">david.m@example.com</div>
+            <div class="customer-stats">
+              <div class="stat">
+                <div class="stat-value">7</div>
+                <div class="stat-label">Orders</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">Rp 1.1M</div>
+                <div class="stat-label">Spent</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Products Page -->
+      <div id="products" class="page-content">
+        <header class="products-header">
+          <h1>Products</h1>
+          <div class="product-actions">
+            <button class="add-product-btn" id="addProductBtn">
+              <i class="fas fa-plus"></i> Add New Product
+            </button>
+            <button class="delete-products-btn" id="deleteProductsBtn">
+              <i class="fas fa-trash"></i> Delete Products
+            </button>
+          </div>
+        </header>
+
+        <!-- Filter berdasarkan kategori, rekomendasi, dan edukasi -->
+        <div class="product-filters">
+          <div class="filter-group">
+            <h3>Kategori</h3>
+            <div class="filter-options">
+              <button class="filter-btn active" data-filter="all">All Products</button>
+              <button class="filter-btn" data-filter="buket">Buket Bunga</button>
+              <button class="filter-btn" data-filter="potong">Bunga Potong</button>
+              <button class="filter-btn" data-filter="rangkaian">Rangkaian Bunga</button>
+              <button class="filter-btn" data-filter="hias">Tanaman Hias</button>
+            </div>
+          </div>
+          
+          <div class="filter-group">
+            <h3>Rekomendasi</h3>
+            <div class="filter-options">
+              <button class="filter-btn" data-filter="pernikahan">Pernikahan</button>
+              <button class="filter-btn" data-filter="ulangtahun">Ulang Tahun</button>
+              <button class="filter-btn" data-filter="wisuda">Wisuda</button>
+              <button class="filter-btn" data-filter="hariibu">Hari Ibu</button>
+              <button class="filter-btn" data-filter="hariguru">Hari Guru</button>
+              <button class="filter-btn" data-filter="valentine">Valentine</button>
+              <button class="filter-btn" data-filter="pemakaman">Pemakaman</button>
+              <button class="filter-btn" data-filter="keagamaan">Keagamaan</button>
+              <button class="filter-btn" data-filter="harinasional">Hari Nasional</button>
+            </div>
+          </div>
+          
+          <div class="filter-group">
+            <h3>Edukasi</h3>
+            <div class="filter-options">
+              <button class="filter-btn" data-filter="kesehatanmental">Kesehatan Mental</button>
+              <button class="filter-btn" data-filter="aromatherapy">Aromaterapi</button>
+              <button class="filter-btn" data-filter="kesehatanfisik">Kesehatan Fisik</button>
+              <button class="filter-btn" data-filter="tradisional">Pengobatan Tradisional</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="products-grid" id="productsGrid">
+          <!-- Product cards akan dimuat di sini -->
+        </section>
+      </div>
+
+      <!-- Analytics Page -->
+      <div id="analytics" class="page-content">
+        <header>
+          <h1>Analytics</h1>
+        </header>
+
+        <section class="analytics-grid">
+          <div class="analytics-card">
+            <h3>Sales Overview</h3>
+            <div class="chart-container">
+              <canvas id="salesChart"></canvas>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <h3>Customer Demographics</h3>
+            <div class="chart-container">
+              <canvas id="demographicsChart"></canvas>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <h3>Product Performance</h3>
+            <div class="chart-container">
+              <canvas id="productsChart"></canvas>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <h3>Revenue by Category</h3>
+            <div class="chart-container">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- CATEGORIES SECTION (DIHAPUS) -->
+      <!-- FOOTER SECTION (DIHAPUS) -->
+      
+    </main>
+  </div>
+
+  <!-- Add Product Modal dengan Upload Foto -->
+  <div class="modal" id="addProductModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Add New Product</h2>
+        <button class="close-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <form id="productForm">
+        <div class="form-group">
+          <label class="form-label" for="productName">Product Name</label>
+          <input type="text" id="productName" class="form-input" placeholder="Enter product name" required>
+        </div>
+        
+        <!-- Kategori dengan grid baru -->
+        <div class="form-group">
+          <label class="form-label">Kategori</label>
+          <div class="category-grid">
+            <div class="category-option" data-category="buket">
+              <i class="fas fa-spa"></i>
+              <span>Buket Bunga</span>
+            </div>
+            <div class="category-option" data-category="potong">
+              <i class="fas fa-leaf"></i>
+              <span>Bunga Potong</span>
+            </div>
+            <div class="category-option" data-category="rangkaian">
+              <i class="fas fa-seedling"></i>
+              <span>Rangkaian Bunga</span>
+            </div>
+            <div class="category-option" data-category="hias">
+              <i class="fab fa-pagelines"></i>
+              <span>Tanaman Hias</span>
+            </div>
+          </div>
+          <input type="hidden" id="productCategory" required>
+        </div>
+        
+        <!-- Rekomendasi dengan grid baru -->
+        <div class="form-group">
+          <label class="form-label">Rekomendasi</label>
+          <div class="category-grid">
+            <div class="category-option" data-rekomendasi="pernikahan">
+              <i class="fas fa-ring"></i>
+              <span>Pernikahan</span>
+            </div>
+            <div class="category-option" data-rekomendasi="ulangtahun">
+              <i class="fas fa-birthday-cake"></i>
+              <span>Ulang Tahun</span>
+            </div>
+            <div class="category-option" data-rekomendasi="wisuda">
+              <i class="fas fa-graduation-cap"></i>
+              <span>Wisuda</span>
+            </div>
+            <div class="category-option" data-rekomendasi="hariibu">
+              <i class="fas fa-female"></i>
+              <span>Hari Ibu</span>
+            </div>
+            <div class="category-option" data-rekomendasi="hariguru">
+              <i class="fas fa-chalkboard-teacher"></i>
+              <span>Hari Guru</span>
+            </div>
+            <div class="category-option" data-rekomendasi="valentine">
+              <i class="fas fa-heart"></i>
+              <span>Valentine</span>
+            </div>
+            <div class="category-option" data-rekomendasi="pemakaman">
+              <i class="fas fa-cross"></i>
+              <span>Pemakaman</span>
+            </div>
+            <div class="category-option" data-rekomendasi="keagamaan">
+              <i class="fas fa-pray"></i>
+              <span>Keagamaan</span>
+            </div>
+            <div class="category-option" data-rekomendasi="harinasional">
+              <i class="fas fa-flag"></i>
+              <span>Hari Nasional</span>
+            </div>
+          </div>
+          <input type="hidden" id="productRekomendasi">
+        </div>
+        
+        <!-- Edukasi dengan grid baru -->
+        <div class="form-group">
+          <label class="form-label">Edukasi</label>
+          <div class="category-grid">
+            <div class="category-option" data-edukasi="kesehatanmental">
+              <i class="fas fa-brain"></i>
+              <span>Kesehatan Mental</span>
+            </div>
+            <div class="category-option" data-edukasi="aromatherapy">
+              <i class="fas fa-spa"></i>
+              <span>Aromaterapi</span>
+            </div>
+            <div class="category-option" data-edukasi="kesehatanfisik">
+              <i class="fas fa-heartbeat"></i>
+              <span>Kesehatan Fisik</span>
+            </div>
+            <div class="category-option" data-edukasi="tradisional">
+              <i class="fas fa-book-medical"></i>
+              <span>Pengobatan Tradisional</span>
+            </div>
+          </div>
+          <input type="hidden" id="productEdukasi">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="productPrice">Price (Rp)</label>
+          <input type="number" id="productPrice" class="form-input" placeholder="Enter price" min="0" step="1000" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="productStock">Stock Status</label>
+          <select id="productStock" class="form-select" required>
+            <option value="">Select stock status</option>
+            <option value="In Stock">In Stock</option>
+            <option value="Low Stock">Low Stock</option>
+            <option value="Out of Stock">Out of Stock</option>
+          </select>
+        </div>
+        
+        <!-- Bagian Upload Foto -->
+        <div class="form-group">
+          <label class="form-label">Product Image</label>
+          <div class="file-upload-container" id="fileUploadContainer">
+            <div class="file-upload-icon">
+              <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <div class="file-upload-text">
+              <p>Drag & drop your image here or click to browse</p>
+              <small>Supported formats: JPG, PNG, GIF (Max 5MB)</small>
+            </div>
+            <button type="button" class="file-upload-btn" id="browseBtn">Browse Files</button>
+            <input type="file" id="productImage" class="file-input" accept="image/*">
+          </div>
+          <div class="image-preview" id="imagePreview">
+            <img id="previewImage" src="" alt="Preview">
+            <button type="button" class="remove-image-btn" id="removeImageBtn">Remove Image</button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="script.js"></script>
+</body>
+</html>

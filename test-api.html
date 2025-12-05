@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Bloomify Auth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .test-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .test-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .test-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .test-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .result {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .result.success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .result.error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status-badge.logged-in {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-badge.logged-out {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Bloomify Auth API Testing</h1>
+        
+        <!-- Session Status -->
+        <div class="test-section">
+            <h2>Session Status <span id="statusBadge" class="status-badge logged-out">Not Checked</span></h2>
+            <button class="test-button" onclick="checkSession()">Check Session</button>
+            <button class="test-button" onclick="autoRefreshSession()">Auto Refresh (5s)</button>
+            <button class="test-button" onclick="stopAutoRefresh()">Stop Auto Refresh</button>
+            <div id="sessionResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Login Test -->
+        <div class="test-section">
+            <h2>Login Test</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="input-group">
+                        <label>Email:</label>
+                        <input type="email" id="loginEmail" value="user@bloomify.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Password:</label>
+                        <input type="password" id="loginPassword" value="user123">
+                    </div>
+                    <button class="test-button" onclick="testLogin()">Test Login</button>
+                    <button class="test-button" onclick="testLoginAdmin()">Login as Admin</button>
+                    <button class="test-button" onclick="testLoginWrongPassword()">Test Wrong Password</button>
+                </div>
+                <div>
+                    <p><strong>Test Accounts:</strong></p>
+                    <ul>
+                        <li>User: user@bloomify.com / user123</li>
+                        <li>Admin: admin@bloomify.com / admin123</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="loginResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Register Test -->
+        <div class="test-section">
+            <h2>Register Test</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="input-group">
+                        <label>Name:</label>
+                        <input type="text" id="registerName" value="Test User">
+                    </div>
+                    <div class="input-group">
+                        <label>Email:</label>
+                        <input type="email" id="registerEmail" value="">
+                    </div>
+                    <div class="input-group">
+                        <label>Password:</label>
+                        <input type="password" id="registerPassword" value="test123">
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password:</label>
+                        <input type="password" id="registerCPassword" value="test123">
+                    </div>
+                    <button class="test-button" onclick="testRegister()">Test Register (Random Email)</button>
+                    <button class="test-button" onclick="testRegisterDuplicate()">Test Duplicate Email</button>
+                </div>
+                <div>
+                    <p><strong>Notes:</strong></p>
+                    <ul>
+                        <li>Random email akan di-generate otomatis</li>
+                        <li>Password minimum 6 karakter</li>
+                        <li>Password & confirm harus sama</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="registerResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Logout Test -->
+        <div class="test-section">
+            <h2>Logout Test</h2>
+            <button class="test-button" onclick="testLogout()">Test Logout</button>
+            <div id="logoutResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Full Flow Test -->
+        <div class="test-section">
+            <h2>Full Flow Test</h2>
+            <button class="test-button" onclick="testFullFlow()">Run Full Flow (Register → Login → Logout)</button>
+            <div id="flowResult" class="result" style="display:none;"></div>
+        </div>
+    </div>
+    
+    <script>
+        let autoRefreshInterval = null;
+        
+        // Helper function untuk display result
+        function showResult(elementId, message, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = `result ${isSuccess ? 'success' : 'error'}`;
+            element.textContent = message;
+        }
+        
+        // Check Session
+        async function checkSession() {
+            try {
+                const response = await fetch('api/auth.php?action=check_session');
+                const data = await response.json();
+                
+                const badge = document.getElementById('statusBadge');
+                if(data.logged_in) {
+                    badge.className = 'status-badge logged-in';
+                    badge.textContent = `Logged in as ${data.user.name}`;
+                } else {
+                    badge.className = 'status-badge logged-out';
+                    badge.textContent = 'Not Logged In';
+                }
+                
+                showResult('sessionResult', JSON.stringify(data, null, 2), data.logged_in);
+            } catch(error) {
+                showResult('sessionResult', `Error: ${error.message}`, false);
+            }
+        }
+        
+        // Auto refresh session
+        function autoRefreshSession() {
+            if(autoRefreshInterval) {
+                alert('Auto refresh sudah berjalan!');
+                return;
+            }
+            
+            checkSession(); // Check immediately
+            autoRefreshInterval = setInterval(checkSession, 5000);
+            alert('Auto refresh setiap 5 detik dimulai!');
+        }
+        
+        function stopAutoRefresh() {
+            if(autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+                autoRefreshInterval = null;
+                alert('Auto refresh dihentikan!');
+            }
+        }
+        
+        // Login Test
+        async function testLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const formData = new FormData();
+                formData.append('action', 'login');
+                formData.append('email', email);
+                formData.append('password', password);
+                
+                const response = await fetch('api/auth.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                showResult('loginResult', JSON.stringify(data, null, 2), data.success);
+                
+                if(data.success) {
+                    checkSession(); // Update status badge
+                }
+            } catch(error) {
+                showResult('loginResult', `Error: ${error.message}`, false);
+            }
+        }
+        
+        function testLoginAdmin() {
+            document.getElementById('loginEmail').value = 'admin@bloomify.com';
+            document.getElementById('loginPassword').value = 'admin123';
+            testLogin();
+        }
+        
+        function testLoginWrongPassword() {
+            document.getElementById('loginEmail').value = 'user@bloomify.com';
+            document.getElementById('loginPassword').value = 'wrongpassword';
+            testLogin();
+        }
+        
+        // Register Test
+        async function testRegister() {
+            const name = document.getElementById('registerName').value;
+            const email = `test${Date.now()}@example.com`; // Random email
+            const password = document.getElementById('registerPassword').value;
+            const cpassword = document.getElementById('registerCPassword').value;
+            
+            document.getElementById('registerEmail').value = email;
+            
+            try {
+                const formData = new FormData();
+                formData.append('action', 'register');
+                formData.append('name', name);
+                formData.append('email', email);
+                formData.append('password', password);
+                formData.append('cpassword', cpassword);
+                
+                const response = await fetch('api/auth.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                showResult('registerResult', JSON.stringify(data, null, 2), data.success);
+            } catch(error) {
+                showResult('registerResult', `Error: ${error.message}`, false);
+            }
+        }
+        
+        function testRegisterDuplicate() {
+            document.getElementById('registerEmail').value = 'user@bloomify.com'; // Existing email
+            testRegister();
+        }
+        
+        // Logout Test
+        async function testLogout() {
+            try {
+                const formData = new FormData();
+                formData.append('action', 'logout');
+                
+                const response = await fetch('api/auth.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                showResult('logoutResult', JSON.stringify(data, null, 2), data.success);
+                
+                if(data.success) {
+                    checkSession(); // Update status badge
+                }
+            } catch(error) {
+                showResult('logoutResult', `Error: ${error.message}`, false);
+            }
+        }
+        
+        // Full Flow Test
+        async function testFullFlow() {
+            const flowElement = document.getElementById('flowResult');
+            flowElement.style.display = 'block';
+            flowElement.className = 'result';
+            let log = '🚀 Starting Full Flow Test...\n\n';
+            
+            try {
+                // Step 1: Register
+                log += '1️⃣ Registering new user...\n';
+                const email = `test${Date.now()}@example.com`;
+                const formData1 = new FormData();
+                formData1.append('action', 'register');
+                formData1.append('name', 'Flow Test User');
+                formData1.append('email', email);
+                formData1.append('password', 'test123');
+                formData1.append('cpassword', 'test123');
+                
+                const response1 = await fetch('api/auth.php', {
+                    method: 'POST',
+                    body: formData1
+                });
+                const data1 = await response1.json();
+                log += `   Result: ${data1.success ? '✅' : '❌'} ${data1.message}\n\n`;
+                
+                if(!data1.success) {
+                    flowElement.textContent = log;
+                    return;
+                }
+                
+                // Step 2: Login
+                log += '2️⃣ Logging in...\n';
+                const formData2 = new FormData();
+                formData2.append('action', 'login');
+                formData2.append('email', email);
+                formData2.append('password', 'test123');
+                
+                const response2 = await fetch('api/auth.php', {
+                    method: 'POST',
+                    body: formData2
+                });
+                const data2 = await response2.json();
+                log += `   Result: ${data2.success ? '✅' : '❌'} ${data2.message}\n`;
+                if(data2.success) {
+                    log += `   User: ${data2.user.name} (${data2.user.email})\n\n`;
+                }
+                
+                // Step 3: Check Session
+                log += '3️⃣ Checking session...\n';
+                const response3 = await fetch('api/auth.php?action=check_session');
+                const data3 = await response3.json();
+                log += `   Logged in: ${data3.logged_in ? '✅' : '❌'}\n`;
+                if(data3.logged_in) {
+                    log += `   Session User: ${data3.user.name}\n\n`;
+                }
+                
+                // Step 4: Logout
+                log += '4️⃣ Logging out...\n';
+                const formData4 = new FormData();
+                formData4.append('action', 'logout');
+                
+                const response4 = await fetch('api/auth.php', {
+                    method: 'POST',
+                    body: formData4
+                });
+                const data4 = await response4.json();
+                log += `   Result: ${data4.success ? '✅' : '❌'} ${data4.message}\n\n`;
+                
+                // Step 5: Verify logout
+                log += '5️⃣ Verifying logout...\n';
+                const response5 = await fetch('api/auth.php?action=check_session');
+                const data5 = await response5.json();
+                log += `   Logged in: ${data5.logged_in ? '❌' : '✅'}\n\n`;
+                
+                log += '✨ Full flow test completed!\n';
+                flowElement.className = 'result success';
+                flowElement.textContent = log;
+                
+                checkSession(); // Update status badge
+            } catch(error) {
+                log += `\n❌ Error: ${error.message}`;
+                flowElement.className = 'result error';
+                flowElement.textContent = log;
+            }
+        }
+        
+        // Auto check session on load
+        window.addEventListener('load', checkSession);
+    </script>
+</body>
+</html>

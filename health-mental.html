@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk untuk Kesehatan Mental - Bloomify</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* VARIABLES */
+        :root {
+            --pink-light: #FADDE1;
+            --pink-medium: #FFCAD4;
+            --pink-medium-dark: #FFC4D6;
+            --pink-dark: #FF97B7;
+            --pink-darker: #FF7AA2;
+            --pink-deep: #E05780;
+            --white: #FFFFFF;
+        }
+
+        /* MENGAPLIKASIKAN FONT POPPINS KE SELURUH WEBSITE */
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--white);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--pink-darker);
+            color: var(--white);
+            border: 2px solid var(--pink-darker);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--pink-deep);
+            border-color: var(--pink-deep);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(224, 87, 128, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--pink-darker);
+            border: 2px solid var(--pink-darker);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--pink-darker);
+            color: var(--white);
+        }
+
+        /* TOMBOL KEMBALI */
+        .btn-back {
+            background-color: var(--pink-light);
+            color: var(--pink-deep);
+            border: 2px solid var(--pink-medium);
+            margin: 20px 0 0 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 30px;
+        }
+
+        .btn-back:hover {
+            background-color: var(--pink-medium);
+            color: var(--pink-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 122, 162, 0.2);
+        }
+
+        section {
+            padding: 20px 0 40px 0;
+            scroll-margin-top: 80px;
+        }
+
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1002;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h3 {
+            color: var(--pink-deep);
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--pink-deep);
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 200px;
+            background-color: var(--pink-light);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink-deep);
+            font-size: 3rem;
+            overflow: hidden;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .modal-product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pink-deep);
+            margin-bottom: 20px;
+        }
+
+        .option-group {
+            margin-bottom: 20px;
+        }
+
+        .option-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .option-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 8px 15px;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn.selected {
+            border-color: var(--pink-deep);
+            background-color: var(--pink-light);
+            color: var(--pink-deep);
+        }
+
+        .stock-info {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .quantity-selector label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .quantity-control-modal {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn-modal {
+            background: var(--pink-darker);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .quantity-btn-modal:hover {
+            background: var(--pink-deep);
+        }
+
+        .quantity-modal {
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-add-to-cart-modal {
+            flex: 2;
+        }
+
+        .btn-wishlist-modal {
+            flex: 1;
+        }
+
+        /* NOTIFIKASI */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--pink-deep);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1002;
+            font-weight: 500;
+            transform: translateX(100%) scale(0.9);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            opacity: 0;
+            max-width: 300px;
+            word-wrap: break-word;
+        }
+
+        .notification-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .notification-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .notification-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        /* HALAMAN PRODUK KESEHATAN */
+        .products-page .container {
+            max-width: 1200px;
+        }
+
+        .category-header {
+            margin-bottom: 40px;
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-medium) 100%);
+            border-radius: 30px;
+            margin-top: 20px;
+        }
+
+        .category-header h2 {
+            font-size: 2.5rem;
+            color: var(--pink-deep);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .category-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .products-filter {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 0 10px;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-options select {
+            padding: 10px 15px;
+            border: 2px solid var(--pink-light);
+            border-radius: 30px;
+            background-color: white;
+            font-size: 1rem;
+            color: #555;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            min-width: 200px;
+        }
+
+        .filter-options select:focus {
+            border-color: var(--pink-darker);
+            outline: none;
+        }
+
+        .products-count {
+            color: #777;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 10px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background-color: #f8f8f8;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            color: var(--pink-darker);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--pink-deep);
+            margin-right: 10px;
+        }
+
+        .product-benefits {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .benefit-tag {
+            display: inline-block;
+            background: var(--pink-light);
+            color: var(--pink-deep);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        /* TOMBOL TAMBAH KE KERANJANG - BORDER RADIUS DIPERBAIKI */
+        .btn-add-to-cart {
+            flex: 1;
+            background-color: var(--pink-darker);
+            color: white;
+            border: 2px solid var(--pink-darker);
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-to-cart:hover {
+            background-color: var(--pink-deep);
+            border-color: var(--pink-deep);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(192, 68, 108, 0.3);
+        }
+
+        /* TOMBOL WISHLIST - BORDER RADIUS DIPERBAIKI */
+        .wishlist-btn {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ddd;
+            flex-shrink: 0;
+            margin-left: 5px;
+        }
+
+        .wishlist-btn:hover {
+            background: white;
+            border-color: var(--pink-darker);
+            color: var(--pink-darker);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .wishlist-btn.active {
+            color: var(--pink-deep);
+            border-color: var(--pink-deep);
+            background: white;
+        }
+
+        /* TOMBOL DI MODAL - BORDER RADIUS DIPERBAIKI */
+        .btn-add-to-cart-modal, .btn-wishlist-modal {
+            border-radius: 30px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            min-height: 48px;
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 768px) {
+            .products-filter {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-options {
+                width: 100%;
+            }
+
+            .filter-options select {
+                width: 100%;
+                min-width: unset;
+                border-radius: 30px;
+            }
+            
+            .product-actions {
+                flex-wrap: wrap;
+            }
+            
+            .btn-add-to-cart {
+                flex: 1 1 100%;
+                min-width: 100%;
+                margin-bottom: 10px;
+                border-radius: 30px;
+            }
+            
+            .wishlist-btn {
+                margin-left: 0;
+                margin-top: 5px;
+                align-self: center;
+                width: 100%;
+                height: 48px;
+                border-radius: 30px;
+            }
+            
+            .btn-back {
+                margin: 15px 0 0 15px;
+                font-size: 0.85rem;
+                padding: 7px 14px;
+                border-radius: 30px;
+            }
+            
+            .category-header {
+                border-radius: 30px;
+            }
+            
+            .category-header h2 {
+                font-size: 2rem;
+            }
+            
+            .category-header p {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+                flex-wrap: wrap;
+            }
+            
+            .btn-add-to-cart {
+                width: 100%;
+                margin-bottom: 10px;
+                border-radius: 30px;
+            }
+            
+            .wishlist-btn {
+                order: 2;
+                margin: 0;
+                width: 100%;
+                height: 48px;
+                border-radius: 30px;
+            }
+            
+            .category-header {
+                padding: 20px 15px;
+                border-radius: 30px;
+            }
+            
+            .category-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn-add-to-cart {
+                padding: 12px 16px;
+                font-size: 0.95rem;
+                border-radius: 30px;
+            }
+            
+            .product-card {
+                border-radius: 30px;
+            }
+            
+            .benefit-tag {
+                border-radius: 30px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .btn-add-to-cart {
+                width: 100%;
+                margin-bottom: 8px;
+                border-radius: 30px;
+            }
+            
+            .wishlist-btn {
+                width: 100%;
+                height: 44px;
+                margin-left: 0;
+                border-radius: 30px;
+            }
+            
+            .modal-content {
+                border-radius: 30px;
+            }
+            
+            .modal-image {
+                border-radius: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MODAL TAMBAH KE KERANJANG -->
+    <div class="modal" id="addToCartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah ke Keranjang</h3>
+                <button class="close-modal" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image" id="modalImage">
+                    <!-- Gambar produk akan dimuat di sini -->
+                </div>
+                <div class="modal-product-name" id="modalProductName">Nama Produk</div>
+                <div class="modal-product-price" id="modalProductPrice">Rp 0</div>
+                
+                <div class="option-group">
+                    <label class="option-label">Pilih Warna :</label>
+                    <div class="option-buttons" id="colorOptions">
+                        <!-- Opsi warna akan dimuat di sini -->
+                    </div>
+                </div>
+                
+                <div class="option-group">
+                    <label class="option-label">Pilih Ukuran :</label>
+                    <div class="option-buttons" id="sizeOptions">
+                        <!-- Opsi ukuran akan dimuat di sini -->
+                    </div>
+                </div>
+                
+                <div class="stock-info" id="stockInfo">Stok : 10 tersedia</div>
+                
+                <div class="quantity-selector">
+                    <label>Jumlah  :</label>
+                    <div class="quantity-control-modal">
+                        <button class="quantity-btn-modal minus-modal">-</button>
+                        <span class="quantity-modal" id="modalQuantity">1</span>
+                        <button class="quantity-btn-modal plus-modal">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-add-to-cart-modal" id="confirmAddToCart">Tambah ke Keranjang</button>
+                <button class="btn btn-secondary btn-wishlist-modal" id="addToWishlistModal">
+                    <i class="fas fa-heart"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOMBOL KEMBALI -->
+    <button class="btn btn-back" id="backButton">
+        <i class="fas fa-arrow-left"></i> Kembali
+    </button>
+
+    <!-- HALAMAN PRODUK KESEHATAN MENTAL -->
+    <section class="products-page">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-brain"></i> Produk untuk Kesehatan Mental</h2>
+                <p>Temukan bunga-bunga yang dapat membantu meningkatkan kesehatan mental, mengurangi stres, dan menciptakan suasana hati yang lebih positif.</p>
+            </div>
+            
+            <div class="products-filter">
+                <div class="filter-options">
+                    <select id="sortByMental">
+                        <option value="name">Urutkan: Nama A-Z</option>
+                        <option value="price-low">Urutkan: Harga Terendah</option>
+                        <option value="price-high">Urutkan: Harga Tertinggi</option>
+                    </select>
+                </div>
+                <div class="products-count" id="productsCountMental">Menampilkan 5 produk</div>
+            </div>
+            
+            <div class="products-grid" id="mentalProductsGrid">
+                <!-- Produk akan dimuat di sini oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Data produk kesehatan mental - DIPERBARUI dengan data yang konsisten
+        const healthProducts = {
+            "mental-chamomile": { 
+                name: "Bunga Chamomile", 
+                price: 150000, 
+                category: "Kesehatan Mental",
+                image: "https://images.unsplash.com/photo-1596207891244-f6a5cbaa7055?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Bunga chamomile dikenal dapat menenangkan saraf dan mengurangi kecemasan.",
+                benefits: ["Mengurangi stres", "Kualitas tidur", "Kurangi kecemasan"],
+                colors: ["Kuning", "Putih"],
+                sizes: ["Kecil", "Sedang", "Besar"],
+                stock: 15
+            },
+            "mental-lavender": { 
+                name: "Bunga Lavender", 
+                price: 120000, 
+                category: "Kesehatan Mental",
+                image: "https://images.unsplash.com/photo-1563305929-9a0422a3a8f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Aroma lavender yang menenangkan dapat membantu mengatasi insomnia dan stres.",
+                benefits: ["Atasi insomnia", "Redakan stres", "Tingkatkan relaksasi"],
+                colors: ["Ungu", "Biru"],
+                sizes: ["Kecil", "Sedang"],
+                stock: 20
+            },
+            "mental-jasmine": { 
+                name: "Bunga Jasmine", 
+                price: 180000, 
+                category: "Kesehatan Mental",
+                image: "https://images.unsplash.com/photo-1590079663983-9d7d4d0b64a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Bunga melati dengan aroma yang dapat meningkatkan mood dan mengurangi depresi.",
+                benefits: ["Tingkatkan mood", "Kurangi depresi", "Tambah energi"],
+                colors: ["Putih"],
+                sizes: ["Sedang", "Besar"],
+                stock: 10
+            },
+            "mental-sunflower": { 
+                name: "Bunga Sunflower", 
+                price: 100000, 
+                category: "Kesehatan Mental",
+                image: "https://images.unsplash.com/photo-1597848212624-e8272b6b5f1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Bunga matahari yang cerah dapat meningkatkan optimisme dan energi positif.",
+                benefits: ["Tingkatkan optimisme", "Energi positif", "Redakan ketegangan"],
+                colors: ["Kuning"],
+                sizes: ["Kecil", "Sedang", "Besar"],
+                stock: 25
+            },
+            "mental-bouquet": { 
+                name: "Buket Teman Pulih", 
+                price: 400000, 
+                category: "Kesehatan Mental",
+                image: "https://images.unsplash.com/photo-1566438481216-18d6cb3e43ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                description: "Rangkaian bunga khusus untuk meningkatkan kesehatan mental dan kesejahteraan emosional.",
+                benefits: ["Kombinasi manfaat", "Lingkungan positif", "Kesejahteraan emosional"],
+                colors: ["Campuran", "Pink & Putih"],
+                sizes: ["Sedang", "Besar"],
+                stock: 8
+            }
+        };
+
+        // Inisialisasi keranjang dan wishlist
+        let cart = JSON.parse(localStorage.getItem('bloomifyCart')) || {};
+        let wishlist = JSON.parse(localStorage.getItem('bloomifyWishlist')) || {};
+
+        // Variabel untuk modal
+        let currentProductId = null;
+        let selectedColor = null;
+        let selectedSize = null;
+        let modalQuantity = 1;
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type = 'info') {
+            // Hapus notifikasi yang sudah ada
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0) scale(1)';
+                notification.style.opacity = '1';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%) scale(0.9)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 500);
+            }, 3000);
+        }
+
+        // Fungsi untuk menampilkan modal tambah ke keranjang
+        function showAddToCartModal(productId) {
+            const product = healthProducts[productId];
+            if (!product) return;
+            
+            currentProductId = productId;
+            selectedColor = product.colors[0] || 'Default';
+            selectedSize = product.sizes[0] || 'Standard';
+            modalQuantity = 1;
+            
+            // Update konten modal
+            const modalImage = document.getElementById('modalImage');
+            if (modalImage) {
+                modalImage.innerHTML = `<img src="${product.image}" alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'">`;
+            }
+            
+            const modalProductName = document.getElementById('modalProductName');
+            if (modalProductName) {
+                modalProductName.textContent = product.name;
+            }
+            
+            const modalProductPrice = document.getElementById('modalProductPrice');
+            if (modalProductPrice) {
+                modalProductPrice.innerHTML = `Rp ${product.price.toLocaleString()}`;
+            }
+            
+            // Update opsi warna
+            const colorOptions = document.getElementById('colorOptions');
+            if (colorOptions) {
+                colorOptions.innerHTML = '';
+                product.colors.forEach(color => {
+                    const button = document.createElement('button');
+                    button.className = 'option-btn';
+                    if (color === selectedColor) button.classList.add('selected');
+                    button.textContent = color;
+                    button.addEventListener('click', () => {
+                        document.querySelectorAll('#colorOptions .option-btn').forEach(btn => btn.classList.remove('selected'));
+                        button.classList.add('selected');
+                        selectedColor = color;
+                    });
+                    colorOptions.appendChild(button);
+                });
+            }
+            
+            // Update opsi ukuran
+            const sizeOptions = document.getElementById('sizeOptions');
+            if (sizeOptions) {
+                sizeOptions.innerHTML = '';
+                product.sizes.forEach(size => {
+                    const button = document.createElement('button');
+                    button.className = 'option-btn';
+                    if (size === selectedSize) button.classList.add('selected');
+                    button.textContent = size;
+                    button.addEventListener('click', () => {
+                        document.querySelectorAll('#sizeOptions .option-btn').forEach(btn => btn.classList.remove('selected'));
+                        button.classList.add('selected');
+                        selectedSize = size;
+                    });
+                    sizeOptions.appendChild(button);
+                });
+            }
+            
+            // Update info stok
+            const stockInfo = document.getElementById('stockInfo');
+            if (stockInfo) {
+                stockInfo.textContent = `Stok: ${product.stock} tersedia`;
+            }
+            
+            // Update quantity
+            const modalQuantityElement = document.getElementById('modalQuantity');
+            if (modalQuantityElement) {
+                modalQuantityElement.textContent = modalQuantity;
+            }
+            
+            // Tampilkan modal
+            const modal = document.getElementById('addToCartModal');
+            if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            const modal = document.getElementById('addToCartModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Fungsi untuk menambah item ke keranjang dari modal
+        function addToCartFromModal() {
+            if (!currentProductId) return;
+            
+            const product = healthProducts[currentProductId];
+            const cartId = `${currentProductId}-${selectedColor}-${selectedSize}`;
+            
+            if (!cart[cartId]) {
+                cart[cartId] = {
+                    ...product,
+                    quantity: modalQuantity,
+                    selectedColor: selectedColor,
+                    selectedSize: selectedSize,
+                    cartId: cartId
+                };
+            } else {
+                cart[cartId].quantity += modalQuantity;
+            }
+            
+            // Simpan ke localStorage
+            localStorage.setItem('bloomifyCart', JSON.stringify(cart));
+            
+            // Tampilkan notifikasi
+            showNotification(`${product.name} berhasil ditambahkan ke keranjang!`);
+            
+            // Tutup modal
+            closeModal();
+        }
+
+        // Fungsi untuk menambah/ menghapus item dari wishlist
+        function toggleWishlist(productId) {
+            const product = healthProducts[productId];
+            
+            if (!product) {
+                showNotification('Produk tidak ditemukan!');
+                return;
+            }
+            
+            if (wishlist[productId]) {
+                delete wishlist[productId];
+                document.querySelectorAll(`.wishlist-btn[data-product-id="${productId}"]`).forEach(btn => {
+                    if (btn) {
+                        btn.innerHTML = '<i class="far fa-heart"></i>';
+                        btn.classList.remove('active');
+                    }
+                });
+                showNotification(`${product.name} dihapus dari wishlist`);
+            } else {
+                wishlist[productId] = healthProducts[productId];
+                document.querySelectorAll(`.wishlist-btn[data-product-id="${productId}"]`).forEach(btn => {
+                    if (btn) {
+                        btn.innerHTML = '<i class="fas fa-heart"></i>';
+                        btn.classList.add('active');
+                    }
+                });
+                showNotification(`${product.name} ditambahkan ke wishlist`);
+            }
+            
+            localStorage.setItem('bloomifyWishlist', JSON.stringify(wishlist));
+        }
+
+        // Fungsi untuk merender produk kesehatan mental
+        function renderHealthProducts() {
+            const productsGrid = document.getElementById('mentalProductsGrid');
+            
+            if (!productsGrid) {
+                console.error('Element dengan ID mentalProductsGrid tidak ditemukan!');
+                return;
+            }
+            
+            productsGrid.innerHTML = '';
+            
+            // Filter produk berdasarkan kategori kesehatan mental
+            const categoryProducts = Object.keys(healthProducts)
+                .filter(key => healthProducts[key].category === "Kesehatan Mental")
+                .map(key => ({ ...healthProducts[key], id: key }));
+            
+            // Get sort value
+            const sortByElement = document.getElementById('sortByMental');
+            let sortBy = sortByElement ? sortByElement.value : 'name';
+            
+            // Sort products based on selected option
+            if (sortBy === 'price-low') {
+                categoryProducts.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-high') {
+                categoryProducts.sort((a, b) => b.price - a.price);
+            } else {
+                // Default sort by name A-Z
+                categoryProducts.sort((a, b) => a.name.localeCompare(b.name));
+            }
+            
+            categoryProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">
+                            <span class="current-price">Rp ${product.price.toLocaleString()}</span>
+                        </div>
+                        <div class="product-benefits">
+                            ${product.benefits.map(benefit => `<span class="benefit-tag">${benefit}</span>`).join('')}
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-add-to-cart" data-product-id="${product.id}">
+                                <i class="fas fa-shopping-cart" style="margin-right: 8px;"></i>Tambah ke Keranjang
+                            </button>
+                            <button class="wishlist-btn ${wishlist[product.id] ? 'active' : ''}" data-product-id="${product.id}">
+                                ${wishlist[product.id] ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Update jumlah produk
+            const productsCountElement = document.getElementById('productsCountMental');
+            if (productsCountElement) {
+                productsCountElement.textContent = `Menampilkan ${categoryProducts.length} produk`;
+            }
+        }
+
+        // Event listeners saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set status tombol wishlist
+            Object.keys(wishlist).forEach(productId => {
+                document.querySelectorAll(`.wishlist-btn[data-product-id="${productId}"]`).forEach(btn => {
+                    if (btn) {
+                        btn.innerHTML = '<i class="fas fa-heart"></i>';
+                        btn.classList.add('active');
+                    }
+                });
+            });
+            
+            // Event listener untuk tombol back
+            const backButton = document.getElementById('backButton');
+            if (backButton) {
+                backButton.addEventListener('click', function() {
+                    // Tombol back kembali ke halaman sebelumnya
+                    window.history.back();
+                });
+            }
+            
+            // Event delegation untuk tombol di produk
+            document.addEventListener('click', function(e) {
+                // Tombol tambah ke keranjang
+                if (e.target.classList.contains('btn-add-to-cart')) {
+                    const productId = e.target.getAttribute('data-product-id');
+                    if (productId) {
+                        e.preventDefault();
+                        showAddToCartModal(productId);
+                    }
+                }
+                
+                // Cek juga untuk parent element (untuk kasus ikon di dalam button)
+                if (e.target.closest('.btn-add-to-cart')) {
+                    const button = e.target.closest('.btn-add-to-cart');
+                    const productId = button.getAttribute('data-product-id');
+                    if (productId) {
+                        e.preventDefault();
+                        showAddToCartModal(productId);
+                    }
+                }
+                
+                // Tombol wishlist
+                if (e.target.classList.contains('wishlist-btn')) {
+                    const productId = e.target.getAttribute('data-product-id');
+                    if (productId) {
+                        e.preventDefault();
+                        toggleWishlist(productId);
+                    }
+                }
+                
+                // Cek juga untuk parent element wishlist
+                if (e.target.closest('.wishlist-btn')) {
+                    const button = e.target.closest('.wishlist-btn');
+                    const productId = button.getAttribute('data-product-id');
+                    if (productId) {
+                        e.preventDefault();
+                        toggleWishlist(productId);
+                    }
+                }
+            });
+            
+            // Event listener untuk sorting
+            const sortByElement = document.getElementById('sortByMental');
+            if (sortByElement) {
+                sortByElement.addEventListener('change', function() {
+                    renderHealthProducts();
+                });
+            }
+            
+            // Event listener untuk modal
+            const closeModalBtn = document.getElementById('closeModal');
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', closeModal);
+            }
+            
+            // Tutup modal saat klik di luar modal
+            const modal = document.getElementById('addToCartModal');
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal();
+                    }
+                });
+            }
+            
+            // Event listener untuk quantity di modal
+            const minusBtn = document.querySelector('.minus-modal');
+            const plusBtn = document.querySelector('.plus-modal');
+            
+            if (minusBtn) {
+                minusBtn.addEventListener('click', function() {
+                    if (modalQuantity > 1) {
+                        modalQuantity--;
+                        const modalQuantityElement = document.getElementById('modalQuantity');
+                        if (modalQuantityElement) {
+                            modalQuantityElement.textContent = modalQuantity;
+                        }
+                    }
+                });
+            }
+
+            if (plusBtn) {
+                plusBtn.addEventListener('click', function() {
+                    const product = healthProducts[currentProductId];
+                    if (product && modalQuantity < (product.stock || 10)) {
+                        modalQuantity++;
+                        const modalQuantityElement = document.getElementById('modalQuantity');
+                        if (modalQuantityElement) {
+                            modalQuantityElement.textContent = modalQuantity;
+                        }
+                    }
+                });
+            }
+
+            // Event listener untuk tombol tambah ke keranjang di modal
+            const confirmAddToCartBtn = document.getElementById('confirmAddToCart');
+            if (confirmAddToCartBtn) {
+                confirmAddToCartBtn.addEventListener('click', addToCartFromModal);
+            }
+
+            // Event listener untuk tombol wishlist di modal
+            const addToWishlistModalBtn = document.getElementById('addToWishlistModal');
+            if (addToWishlistModalBtn) {
+                addToWishlistModalBtn.addEventListener('click', function() {
+                    if (currentProductId) {
+                        toggleWishlist(currentProductId);
+                        closeModal();
+                    }
+                });
+            }
+            
+            // Render produk saat halaman dimuat
+            renderHealthProducts();
+            
+            // Debug: Tampilkan info di console
+            console.log('Halaman Kesehatan Mental siap!');
+            console.log('Cart items:', cart);
+            console.log('Wishlist items:', wishlist);
+        });
+
+        // Error handling untuk gambar
+        window.addEventListener('error', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.target.src = 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80';
+            }
+        }, true);
+    </script>
+</body>
+</html>

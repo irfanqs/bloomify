@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekomendasi Bunga - Blommify</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/re.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="icon"><i class="fas fa-seedling"></i></span>
+                <span class="text">Blo<span class="highlight">mmi</span>fy</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="home_page.html" class="nav-home">Beranda</a></li>
+                    <li><a href="home_page.html" class="nav-home">Semua Produk</a></li>
+                    <li><a href="recomendasi2.html" class="nav-recomendation active">Rekomendasi</a></li>
+                    <li><a href="home_page.html" class="nav-home">Kategori</a></li>
+                    <li><a href="home_page.html" class="nav-home">Edukasi</a></li>
+                    <li><a href="surat2.html" class="">Surat</a></li>
+                    <li><a href="contact.html" class="nav-contact">Kontak</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="#" title="Pencarian" id="search-nav">
+                    <div class="icon-flat">
+                        <i class="fas fa-search icon-search"></i>
+                    </div>
+                </a>
+                <a href="#" id="wishlist-nav" title="Wishlist">
+                    <div class="icon-flat">
+                        <i class="far fa-heart icon-wishlist"></i>
+                        <span class="wishlist-counter">0</span>
+                    </div>
+                </a>
+                <a href="#" id="cart-nav" title="Keranjang">
+                    <div class="icon-flat">
+                        <i class="fas fa-shopping-cart icon-cart"></i>
+                        <span class="cart-counter">0</span>
+                    </div>
+                </a>
+                <a href="#" id="profile-nav" title="Akun">
+                    <div class="icon-flat">
+                        <i class="far fa-user icon-user"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Rekomendasi Bunga untuk Hari Spesial</h1>
+        <p>Temukan buket bunga sempurna untuk setiap momen berharga dalam hidup Anda</p>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categoriesSection">
+        <h2>Pilih Hari Spesial Anda</h2>
+        <div class="categories-grid">
+            <div class="category-card" data-category="pernikahan">
+                <div class="category-icon">
+                    <i class="fas fa-ring"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Pernikahan</h3>
+                    <p>Buket untuk hari bahagia</p>
+                </div>
+            </div>
+            <div class="category-card" data-category="ulang-tahun">
+                <div class="category-icon">
+                    <i class="fas fa-birthday-cake"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Ulang Tahun</h3>
+                    <p>Rayakan dengan bunga indah</p>
+                </div>
+            </div>
+            <div class="category-card" data-category="wisuda">
+                <div class="category-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Wisuda</h3>
+                    <p>Penghargaan untuk prestasi</p>
+                </div>
+            </div>
+            <div class="category-card" data-category="hari-ibu">
+                <div class="category-icon">
+                    <i class="fas fa-female"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Hari Ibu</h3>
+                    <p>Kasih sayang untuk ibu</p>
+                </div>
+            </div>
+            <div class="category-card" data-category="hari-guru">
+                <div class="category-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Hari Guru</h3>
+                    <p>Terima kasih untuk guru</p>
+                </div>
+            </div>
+            <div class="category-card" data-category="valentine">
+                <div class="category-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Valentine</h3>
+                    <p>Ekspresikan cinta Anda</p>
+                </div>
+            </div>
+            <div class="category-card" data-category="pemakaman">
+                <div class="category-icon">
+                    <i class="fas fa-cross"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Pemakaman</h3>
+                    <p>Penghormatan terakhir</p>
+                </div>
+            </div>
+            <div class="category-card" data-category="keagamaan">
+                <div class="category-icon">
+                    <i class="fas fa-pray"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Keagamaan</h3>
+                    <p>Untuk upacara suci</p>
+                </div>
+            </div>
+            <div class="category-card" data-category="nasional">
+                <div class="category-icon">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Hari Nasional</h3>
+                    <p>Semangat kebangsaan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="recommendations" id="recommendationsSection">
+        <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <h2 id="recommendationTitle">Rekomendasi Buket</h2>
+        <div class="bouquets-grid" id="bouquetsGrid">
+            <!-- Bouquet cards will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>Keranjang Belanja</h2>
+            <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically inserted here -->
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">Rp 0</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Produk berhasil ditambahkan ke keranjang!
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Bloomify</h3>
+                    <p>Toko bunga online terpercaya dengan kualitas bunga terbaik untuk setiap momen spesial Anda.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Produk</h3>
+                    <ul class="footer-links">
+                        <li><a href="../index.html" class="nav-home">Beranda</a></li>
+                        <li><a href="../products/index.html" class="nav-all-products">Semua Produk</a></li>
+                        <li><a href="recomendasi2.html" class="nav-recomendation active">Rekomendasi</a></li>
+                        <li><a href="../categories/index.html" class="nav-categories">Kategori</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cara Memesan</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                        <li><a href="#">Pembayaran</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Bunga Indah No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> info@bloomify.com</li>
+                        <li><i class="fas fa-clock"></i> Buka Setiap Hari: 08.00 - 20.00 WIB</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bloomify. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+        <!-- Modal Tambah ke Keranjang -->
+    <div class="modal" id="addToCartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah ke Keranjang</h3>
+                <button class="close-modal" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image" id="modalImage">
+                    <!-- Gambar produk akan dimuat di sini -->
+                </div>
+                <div class="modal-product-name" id="modalProductName">Nama Produk</div>
+                <div class="modal-product-price" id="modalProductPrice">Rp 0</div>
+                
+                <div class="option-group">
+                    <label class="option-label">Pilih Warna :</label>
+                    <div class="option-buttons" id="colorOptions">
+                        <!-- Opsi warna akan dimuat di sini -->
+                    </div>
+                </div>
+                
+                <div class="option-group">
+                    <label class="option-label">Pilih Ukuran :</label>
+                    <div class="option-buttons" id="sizeOptions">
+                        <!-- Opsi ukuran akan dimuat di sini -->
+                    </div>
+                </div>
+                
+                <div class="stock-info" id="stockInfo">Stok : 10 tersedia</div>
+                
+                <div class="quantity-selector">
+                    <label>Jumlah  :</label>
+                    <div class="quantity-control-modal">
+                        <button class="quantity-btn-modal minus-modal">-</button>
+                        <span class="quantity-modal" id="modalQuantity">1</span>
+                        <button class="quantity-btn-modal plus-modal">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-add-to-cart-modal" id="confirmAddToCart">Tambah ke Keranjang</button>
+                <button class="btn btn-secondary btn-wishlist-modal" id="addToWishlistModal">
+                    <i class="fas fa-heart"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login/Register -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="authModalTitle">Masuk ke Akun Bloomify</h3>
+                <button class="close-modal" id="closeAuthModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="loginTab">Masuk</button>
+                    <button class="auth-tab" id="registerTab">Daftar</button>
+                </div>
+                
+                <!-- Form Login -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="Masukkan email Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Masukkan password Anda" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+                    <div class="auth-switch">
+                        <p>Belum punya akun? <a href="#" id="switchToRegister">Daftar di sini</a></p>
+                    </div>
+                </form>
+                
+                <!-- Form Register -->
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Nama Lengkap</label>
+                        <input type="text" id="registerName" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" placeholder="Masukkan email Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" placeholder="Buat password (min. 6 karakter)" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Konfirmasi Password</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="Konfirmasi password Anda" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Daftar</button>
+                    <div class="auth-switch">
+                        <p>Sudah punya akun? <a href="#" id="switchToLogin">Masuk di sini</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Wishlist -->
+    <div class="wishlist-notification" id="wishlistNotification">
+        <div class="wishlist-notification-icon"><i class="fas fa-heart"></i></div>
+        <div class="wishlist-notification-content">
+            <div class="wishlist-notification-title" id="wishlistNotificationTitle">Produk Ditambahkan ke Wishlist</div>
+            <div class="wishlist-notification-message" id="wishlistNotificationMessage">Produk telah berhasil ditambahkan ke wishlist Anda</div>
+        </div>
+        <button class="wishlist-notification-close" id="closeWishlistNotification">✕</button>
+    </div>
+
+    <script src="js/re.js"></script>
+</body>
+</html>

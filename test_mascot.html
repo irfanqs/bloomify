@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; padding: 20px; background: #f5f5f5; }
+        .bloomify-mascot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            z-index: 9999;
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        .mascot-body {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #E05780, #C03060);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Maskot</h1>
+    <p>Maskot harus terlihat di pojok kanan bawah</p>
+    
+    <div class="bloomify-mascot" id="bloomifyMascot">
+        <div class="mascot-body">
+            <span style="font-size: 40px;">🌸</span>
+        </div>
+    </div>
+    
+    <script>
+        console.log('Maskot element:', document.getElementById('bloomifyMascot'));
+        console.log('Display:', window.getComputedStyle(document.getElementById('bloomifyMascot')).display);
+        console.log('Position:', window.getComputedStyle(document.getElementById('bloomifyMascot')).position);
+        console.log('Z-index:', window.getComputedStyle(document.getElementById('bloomifyMascot')).zIndex);
+    </script>
+</body>
+</html>

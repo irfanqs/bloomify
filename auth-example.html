@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify - Integrated Auth Example</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="login_register.css">
+    
+    <!-- NEW: Auth UI CSS -->
+    <link rel="stylesheet" href="css/auth-ui.css">
+    
+    <style>
+        /* Notification styles jika belum ada */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .notification-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .notification-error {
+            background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+            color: white;
+        }
+        
+        .notification-info {
+            background: linear-gradient(135deg, #17a2b8 0%, #3498db 100%);
+            color: white;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Sample navbar styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-icons a {
+            font-size: 20px;
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-icons a:hover {
+            color: #8b4789;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- NAVBAR EXAMPLE -->
+    <nav class="navbar">
+        <div class="logo">
+            <h2>Bloomify</h2>
+        </div>
+        
+        <div class="nav-icons">
+            <!-- Cart icon -->
+            <a href="cart.html">
+                <i class="fas fa-shopping-cart"></i>
+            </a>
+            
+            <!-- User icon - akan berubah saat login -->
+            <a href="#" id="userIconLink">
+                <i class="far fa-user icon-user"></i>
+            </a>
+        </div>
+    </nav>
+    
+    <!-- CONTENT AREA -->
+    <div style="padding: 50px; text-align: center;">
+        <h1>Contoh Integrasi Auth Bloomify</h1>
+        <p>Halaman ini menunjukkan integrasi auth dengan backend</p>
+        
+        <!-- Welcome message akan muncul saat login -->
+        <div class="welcome-message" style="max-width: 400px; margin: 20px auto;"></div>
+        
+        <div style="margin-top: 30px;">
+            <p><strong>Cara kerja:</strong></p>
+            <ol style="text-align: left; max-width: 600px; margin: 20px auto;">
+                <li>Klik icon user untuk membuka modal login/register</li>
+                <li>Login atau register akan menggunakan AJAX ke backend PHP</li>
+                <li>Setelah login, icon user berubah jadi nama user dengan dropdown</li>
+                <li>Dropdown berisi link ke Profile dan Logout</li>
+                <li>Session tersimpan di backend, bukan localStorage</li>
+                <li>Refresh halaman tidak logout (session persistent)</li>
+            </ol>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <button onclick="testNotification('success')">Test Success</button>
+            <button onclick="testNotification('error')">Test Error</button>
+            <button onclick="testNotification('info')">Test Info</button>
+        </div>
+    </div>
+    
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="auth-modal" style="display:none;">
+        <div class="auth-modal-content">
+            <span class="auth-close">&times;</span>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="loginTab">Masuk</button>
+                <button class="auth-tab-btn" id="registerTab">Daftar</button>
+            </div>
+            
+            <!-- LOGIN FORM -->
+            <div id="loginFormContainer" class="auth-form-container">
+                <h2>Masuk ke Bloomify</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                        <span class="toggle-password" onclick="togglePassword('loginPassword')">
+                            <i class="far fa-eye"></i>
+                        </span>
+                    </div>
+                    <button type="submit">Masuk</button>
+                </form>
+            </div>
+            
+            <!-- REGISTER FORM -->
+            <div id="registerFormContainer" class="auth-form-container" style="display:none;">
+                <h2>Daftar Bloomify</h2>
+                <form id="registerForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="registerName" placeholder="Nama Lengkap" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="registerEmail" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="registerPassword" placeholder="Password (min 6 karakter)" required minlength="6">
+                        <span class="toggle-password" onclick="togglePassword('registerPassword')">
+                            <i class="far fa-eye"></i>
+                        </span>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="registerConfirmPassword" placeholder="Konfirmasi Password" required>
+                        <span class="toggle-password" onclick="togglePassword('registerConfirmPassword')">
+                            <i class="far fa-eye"></i>
+                        </span>
+                    </div>
+                    <button type="submit">Daftar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SCRIPTS -->
+    
+    <!-- Notification function -->
+    <script>
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existing = document.querySelector('.notification');
+            if(existing) {
+                existing.remove();
+            }
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span style="margin-left: 10px;">${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+        
+        function testNotification(type) {
+            const messages = {
+                success: 'Login berhasil! Selamat datang kembali.',
+                error: 'Email atau password salah. Silakan coba lagi.',
+                info: 'Silakan login untuk melanjutkan.'
+            };
+            showNotification(messages[type], type);
+        }
+        
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.parentElement.querySelector('.toggle-password i');
+            
+            if(input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        // Modal control
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('authModal');
+            const userIconLink = document.getElementById('userIconLink');
+            const closeBtn = document.querySelector('.auth-close');
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            
+            // Open modal saat klik user icon
+            userIconLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Cek apakah sudah login
+                if(!userIconLink.classList.contains('user-logged-in')) {
+                    modal.style.display = 'flex';
+                }
+            });
+            
+            // Close modal
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            // Close saat klik outside
+            window.addEventListener('click', (e) => {
+                if(e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Tab switching
+            loginTab.addEventListener('click', () => {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                document.getElementById('loginFormContainer').style.display = 'block';
+                document.getElementById('registerFormContainer').style.display = 'none';
+            });
+            
+            registerTab.addEventListener('click', () => {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                document.getElementById('registerFormContainer').style.display = 'block';
+                document.getElementById('loginFormContainer').style.display = 'none';
+            });
+        });
+    </script>
+    
+    <!-- NEW: Bloomify Auth Integration -->
+    <script src="js/auth.js"></script>
+    
+</body>
+</html>
